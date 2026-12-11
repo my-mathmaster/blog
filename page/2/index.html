@@ -1,238 +1,1629 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>爱飞鱼的blog - 分享知识，探索世界</title><meta name="author" content="WTY"><meta name="copyright" content="WTY"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f6f7f4"><meta name="description" content="理性思考，和平交流">
-<meta property="og:type" content="website">
-<meta property="og:title" content="爱飞鱼的blog">
-<meta property="og:url" content="https://blog.afywty.top/page/2/index.html">
-<meta property="og:site_name" content="爱飞鱼的blog">
-<meta property="og:description" content="理性思考，和平交流">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://blog.afywty.top/img/user.png">
-<meta property="article:author" content="WTY">
-<meta property="article:tag" content="算法 数学 技术">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://blog.afywty.top/img/user.png"><link rel="shortcut icon" href="/img/favicon.jpg"><link rel="canonical" href="https://blog.afywty.top/page/2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
-
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#101f28')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f7f4')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>爱飞鱼的笔记</title>
+  <meta name="description" content="理性思考，和平交流">
+  <link rel="canonical" href="https://blog.afywty.top/page/2/index.html">
+  <link rel="icon" type="image/svg+xml" href="/notebook/favicon.svg">
+  <link rel="stylesheet" href="/notebook/style.css">
+  <link rel="stylesheet" href="/lib/katex/katex.min.css">
+  <script>try{const t=localStorage.getItem('notebook-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="/notebook/site.js" defer></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="爱飞鱼的笔记，首页"><span class="brand-mark" aria-hidden="true">鱼</span><span>爱飞鱼的笔记<span class="brand-sub"> / WTY</span></span></a>
+      <nav class="main-nav" aria-label="主导航">
         
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":-1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '爱飞鱼的blog',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><link rel="stylesheet" href="/css/notebook.css?v=20261103-home-sections"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/user.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">221</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">34</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/acm/"><i class="fa-fw fas fa-code"></i><span> ACM</span></a></div><div class="menus_item"><a class="site-page" href="/llm/"><i class="fa-fw fas fa-brain"></i><span> LLM</span></a></div><div class="menus_item"><a class="site-page" href="/notes/"><i class="fa-fw fas fa-headphones"></i><span> 沿途拾记</span></a></div><div class="menus_item"><a class="site-page" href="/thoughts/"><i class="fa-fw fas fa-pen-nib"></i><span> 我的杂谈</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://afywty.top/"><i class="fa-fw fas fa-user"></i><span> 个人主页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page fixed" id="page-header" style="background-image: url(/img/ocean-notes.svg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">爱飞鱼的blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/acm/"><i class="fa-fw fas fa-code"></i><span> ACM</span></a></div><div class="menus_item"><a class="site-page" href="/llm/"><i class="fa-fw fas fa-brain"></i><span> LLM</span></a></div><div class="menus_item"><a class="site-page" href="/notes/"><i class="fa-fw fas fa-headphones"></i><span> 沿途拾记</span></a></div><div class="menus_item"><a class="site-page" href="/thoughts/"><i class="fa-fw fas fa-pen-nib"></i><span> 我的杂谈</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://afywty.top/"><i class="fa-fw fas fa-user"></i><span> 个人主页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/links/"><i class="fa-fw fa fa-link"></i><span> 友链</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><div class="hero-eyebrow">ALGORITHMS / LEARNING / LIFE</div><h1 id="site-title">爱飞鱼的blog</h1><p class="notes-intro-accessible">时代走得太快，我想慢下来。记下日常与念头，留给未来回望，也提醒自己：我曾这样生活过。</p><p class="hero-description" aria-hidden="true"><span class="notes-letter" style="--reveal-delay: 180ms">时</span><span class="notes-letter" style="--reveal-delay: 250ms">代</span><span class="notes-letter" style="--reveal-delay: 320ms">走</span><span class="notes-letter" style="--reveal-delay: 390ms">得</span><span class="notes-letter" style="--reveal-delay: 460ms">太</span><span class="notes-letter" style="--reveal-delay: 530ms">快</span><span class="notes-letter" style="--reveal-delay: 600ms">，</span><span class="notes-letter" style="--reveal-delay: 670ms">我</span><span class="notes-letter" style="--reveal-delay: 740ms">想</span><span class="notes-letter" style="--reveal-delay: 810ms">慢</span><span class="notes-letter" style="--reveal-delay: 880ms">下</span><span class="notes-letter" style="--reveal-delay: 950ms">来</span><span class="notes-letter" style="--reveal-delay: 1020ms">。</span></p><p class="hero-note" aria-hidden="true"><span class="notes-letter" style="--reveal-delay: 1340ms">记</span><span class="notes-letter" style="--reveal-delay: 1410ms">下</span><span class="notes-letter" style="--reveal-delay: 1480ms">日</span><span class="notes-letter" style="--reveal-delay: 1550ms">常</span><span class="notes-letter" style="--reveal-delay: 1620ms">与</span><span class="notes-letter" style="--reveal-delay: 1690ms">念</span><span class="notes-letter" style="--reveal-delay: 1760ms">头</span><span class="notes-letter" style="--reveal-delay: 1830ms">，</span><span class="notes-letter" style="--reveal-delay: 1900ms">留</span><span class="notes-letter" style="--reveal-delay: 1970ms">给</span><span class="notes-letter" style="--reveal-delay: 2040ms">未</span><span class="notes-letter" style="--reveal-delay: 2110ms">来</span><span class="notes-letter" style="--reveal-delay: 2180ms">回</span><span class="notes-letter" style="--reveal-delay: 2250ms">望</span><span class="notes-letter" style="--reveal-delay: 2320ms">，</span><span class="notes-letter" style="--reveal-delay: 2390ms">也</span><span class="notes-letter" style="--reveal-delay: 2460ms">提</span><span class="notes-letter" style="--reveal-delay: 2530ms">醒</span><span class="notes-letter" style="--reveal-delay: 2600ms">自</span><span class="notes-letter" style="--reveal-delay: 2670ms">己</span><span class="notes-letter" style="--reveal-delay: 2740ms">：</span><span class="notes-letter" style="--reveal-delay: 2810ms">我</span><span class="notes-letter" style="--reveal-delay: 2880ms">曾</span><span class="notes-letter" style="--reveal-delay: 2950ms">这</span><span class="notes-letter" style="--reveal-delay: 3020ms">样</span><span class="notes-letter" style="--reveal-delay: 3090ms">生</span><span class="notes-letter" style="--reveal-delay: 3160ms">活</span><span class="notes-letter" style="--reveal-delay: 3230ms">过</span><span class="notes-letter" style="--reveal-delay: 3300ms">。</span></p><div class="hero-actions"><a class="hero-primary" href="/acm/">探索 ACM 笔记<span aria-hidden="true">↗</span></a><a class="hero-secondary" href="/llm/">LLM · 新的旅程</a><a class="hero-notes" href="/notes/">沿途拾记</a><a class="hero-thoughts" href="/thoughts/">我的杂谈</a></div><div class="hero-caption"><span class="hero-dot" aria-hidden="true"></span>保持好奇，持续生长</div></div><div id="scroll-down"><a href="#content-inner" aria-label="浏览文章"><i class="fas fa-angle-down scroll-down-effects"></i></a></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><nav class="section-nav" aria-label="博客栏目"><a class="section-link" href="/acm/"><span class="section-name"><i class="fas fa-code" aria-hidden="true"></i><span>ACM</span></span><span class="section-description">算法学习、竞赛题解与训练记录。</span></a><a class="section-link" href="/llm/"><span class="section-name"><i class="fas fa-brain" aria-hidden="true"></i><span>LLM</span></span><span class="section-description">大语言模型的学习、研究与实践。</span></a><a class="section-link" href="/notes/"><span class="section-name"><i class="fas fa-headphones" aria-hidden="true"></i><span>沿途拾记</span></span><span class="section-description">听播客、读文章，随手记下观点与启发。</span></a><a class="section-link" href="/thoughts/"><span class="section-name"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>我的杂谈</span></span><span class="section-description">生活见闻、个人思考与随笔。</span></a></nav><div class="notebook-heading"><div><span class="notebook-eyebrow">THE NOTEBOOK</span><h2>全部文章</h2></div><a href="/acm/">按难度探索 →</a></div><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="入门">入门</span></div><a class="article-title" href="/posts/c487264e.html" title="关于char数组的字符串">关于char数组的字符串</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-22T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-23</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：入门</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/">难度·入门</a></span></div><div class="content">在 C/C++ 中，'\0' 和 0 是等价的。它们都表示数值零。 '\0' 是一个字符常量，表示 ASCII 值为零的空字符（null character）。在字符串中，'\0' 用作字符串的结束标志。</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="入门">入门</span></div><a class="article-title" href="/posts/e2f7548d.html" title="输入输出处理">输入输出处理</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-19T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-20</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：入门</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/">难度·入门</a></span></div><div class="content">cin.tie(0) 的作用是取消 cin 与 cout 的绑定，默认情况下，当使用 cin 进行输入操作时，会先执行 cout 的缓冲输出。使用 cin.tie(0) 可以将 cin 和 cout 解绑，让它们可以独立地进行操作，从而提高…</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="入门">入门</span></div><a class="article-title" href="/posts/5913264a.html" title="输入输出处理(1)">输入输出处理(1)</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-17T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：入门</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/">难度·入门</a></span></div><div class="content">cin.tie(0) 的作用是取消 cin 与 cout 的绑定，默认情况下，当使用 cin 进行输入操作时，会先执行 cout 的缓冲输出。使用 cin.tie(0) 可以将 cin 和 cout 解绑，让它们可以独立地进行操作，从而提高…</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="入门">入门</span></div><a class="article-title" href="/posts/fb088f6a.html" title="一些常用到的有用知识">一些常用到的有用知识</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-14T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-15</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：入门</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/">难度·入门</a></span></div><div class="content">log(2,1000000)=19.931568569324174087221916576936341055188988358147483672328538374... 1MB = 1024KB 1KB = 1024B 1B(byte,字节…</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="入门">入门</span></div><a class="article-title" href="/posts/ba70132f.html" title="一些常用到的有用知识(1)">一些常用到的有用知识(1)</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-11T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：入门</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/">难度·入门</a></span></div><div class="content">1MB = 1024KB 1KB = 1024B 1B(byte,字节)=8b(bit,比特). (一个int四字节 不用考虑bit换算，我们全部统一成B进行计算。256mb可以开67,108,864个int,6.7*1e7大约，longl…</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="基础">基础</span></div><a class="article-title" href="/posts/98ff3a70.html" title="比赛环境配置及测试">比赛环境配置及测试</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-08T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-09</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：基础</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/">难度·基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span></div><div class="content">配置：注意打开:Run In Terminal设置，不然无法手动输入 编译命令可加参数： 其他配置：Settings 初始化模板： 1.GNU C++ 版本及64位测试： 2.速度测试：8e9级别</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="基础">基础</span></div><a class="article-title" href="/posts/f6229479.html" title="常用数学库函数">常用数学库函数</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-06T16:00:00.000Z" title="参照赛事或原文时间线安排，非原始发表时间">2025-01-07</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：基础</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/">难度·基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span></div><div class="content">对于c++对数函数的记录： C++函数__lg()和log2()都是用于计算以2为底的对数的函数，但它们有些地方是不同的。__lg()函数是一个非标准的函数，只在部分编译器中支持，它返回一个整数值，表示输入参数的二进制表示中最高位1的位置（…</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="基础">基础</span></div><a class="article-title" href="/posts/5b7b9db4.html" title="关于浮点数误差以及四舍五入">关于浮点数误差以及四舍五入</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2025-01-03T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-04</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：基础</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/">难度·基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span></div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="基础">基础</span></div><a class="article-title" href="/posts/bcbd629e.html" title="int128">int128</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2024-12-31T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2025-01-01</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：基础</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/">难度·基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span></div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><div class="note-kicker"><span>ACM / C++与基础</span><span class="note-level" data-level="基础">基础</span></div><a class="article-title" href="/posts/4a233e3d.html" title="Lambda 函数(也叫 Lambda 表达式)。">Lambda 函数(也叫 Lambda 表达式)。</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">整理日期</span><time datetime="2024-12-29T16:00:00.000Z" title="按学习顺序编排，非原始发表时间">2024-12-30</time></span><span class="article-meta"><span class="article-meta-separator">|</span><span>难度：基础</span></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/">ACM</a><i class="fas fa-angle-right article-meta-link"></i><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span><span class="article-meta tags"><span class="article-meta-separator">|</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/">难度·基础</a><span class="article-meta-link">•</span><i class="fas fa-tag"></i><a class="article-meta__tags" href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></span></div><div class="content">菜鸟教程链接： https://www.runoob.com/cplusplus/cpp-functions.html Lambda 表达式把函数看作对象。Lambda 表达式可以像对象一样使用，比如可以将它们赋给变量和作为参数传递，还可以…</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/">1</a><span class="page-number current">2</span><a class="page-number" href="/page/3/#content-inner">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/23/#content-inner">23</a><a class="extend next" rel="next" href="/page/3/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/user.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">WTY</div><div class="author-info-description">写算法，也记录对世界的好奇。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">221</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">34</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">14</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/my-mathmaster"><i class="fab fa-github"></i><span>在 GitHub 相遇</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/my-mathmaster" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://scholar.google.com/citations?user=qhyKN2IAAAAJ&amp;hl=zh-CN" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap" style="color: #4285f4;"></i></a><a class="social-icon" href="mailto:1317555317@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/48eccd42.html" title="AI 写代码比我快、数学比我好，我还有什么不可替代的价值？">AI 写代码比我快、数学比我好，我还有什么不可替代的价值？</a><time datetime="2026-12-10T16:00:00.000Z" title="发表于 2026-12-11 00:00:00">2026-12-11</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/8fa8153e.html" title="A800 与 H20 上的模型部署：CUDA 兼容性与故障归因">A800 与 H20 上的模型部署：CUDA 兼容性与故障归因</a><time datetime="2026-11-17T00:00:00.000Z" title="发表于 2026-11-17 08:00:00">2026-11-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/1d3e71a4.html" title="GPU 多了，训练就会更快吗？读懂单节点、多节点与 RDMA">GPU 多了，训练就会更快吗？读懂单节点、多节点与 RDMA</a><time datetime="2026-11-16T11:43:00.000Z" title="发表于 2026-11-16 19:43:00">2026-11-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/eaf6777a.html" title="海淀高校生存规则怪谈">海淀高校生存规则怪谈</a><time datetime="2026-11-03T16:00:00.000Z" title="发表于 2026-11-04 00:00:00">2026-11-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/posts/a27c5995.html" title="我们不要再聊AI绩点科研实习vibe-coding了">我们不要再聊AI绩点科研实习vibe-coding了</a><time datetime="2026-11-02T16:00:00.000Z" title="发表于 2026-11-03 00:00:00">2026-11-03</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
-            <i class="fas fa-folder-open"></i>
-            <span>分类</span>
-            <a class="card-more-btn" href="/categories/" title="查看更多">
-      <i class="fas fa-angle-right"></i></a>
-          </div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/"><span class="card-category-list-name">ACM</span><span class="card-category-list-count">215</span></a><ul class="card-category-list child"><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/"><span class="card-category-list-name">C++与基础</span><span class="card-category-list-count">15</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/"><span class="card-category-list-name">动态规划</span><span class="card-category-list-count">16</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E5%9B%BE%E8%AE%BA/"><span class="card-category-list-name">图论</span><span class="card-category-list-count">23</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/"><span class="card-category-list-name">基础算法</span><span class="card-category-list-count">27</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E5%AD%97%E7%AC%A6%E4%B8%B2/"><span class="card-category-list-name">字符串</span><span class="card-category-list-count">16</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E6%95%B0%E5%AD%A6/"><span class="card-category-list-name">数学</span><span class="card-category-list-count">19</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ACM/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/"><span class="card-category-list-name">数据结构</span><span class="card-category-list-count">26</span></a></li></ul></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/CUDA/" style="font-size: 1.1em; color: #999">CUDA</a> <a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/" style="font-size: 1.39em; color: #99a4b4">树上算法</a> <a href="/tags/%E6%80%9D%E8%80%83/" style="font-size: 1.1em; color: #999">思考</a> <a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/" style="font-size: 1.24em; color: #999fa7">字符串</a> <a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/" style="font-size: 1.36em; color: #99a3b1">基础算法</a> <a href="/tags/%E7%94%9F%E6%B4%BB/" style="font-size: 1.1em; color: #999">生活</a> <a href="/tags/Z%E5%87%BD%E6%95%B0/" style="font-size: 1.1em; color: #999">Z函数</a> <a href="/tags/%E8%A7%84%E5%88%99%E6%80%AA%E8%B0%88/" style="font-size: 1.1em; color: #999">规则怪谈</a> <a href="/tags/%E5%A4%A7%E5%AD%A6/" style="font-size: 1.1em; color: #999">大学</a> <a href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E4%B8%93%E9%A2%98/" style="font-size: 1.19em; color: #999ca1">难度·专题</a> <a href="/tags/NCCL/" style="font-size: 1.1em; color: #999">NCCL</a> <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%A4%8D%E7%8E%B0/" style="font-size: 1.16em; color: #999b9e">工程复现</a> <a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/" style="font-size: 1.41em; color: #99a6b7">比赛题解</a> <a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/" style="font-size: 1.19em; color: #999ca1">训练记录</a> <a href="/tags/GRPO/" style="font-size: 1.1em; color: #999">GRPO</a> <a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" style="font-size: 1.24em; color: #999fa7">动态规划</a> <a href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E8%BF%9B%E9%98%B6/" style="font-size: 1.5em; color: #99a9bf">难度·进阶</a> <a href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%9F%BA%E7%A1%80/" style="font-size: 1.44em; color: #99a7ba">难度·基础</a> <a href="/tags/AI/" style="font-size: 1.1em; color: #999">AI</a> <a href="/tags/%E6%A0%A1%E5%9B%AD%E5%AE%BF%E8%88%8D/" style="font-size: 1.1em; color: #999">校园宿舍</a> <a href="/tags/%E4%B8%AA%E4%BA%BA%E6%88%90%E9%95%BF/" style="font-size: 1.1em; color: #999">个人成长</a> <a href="/tags/%E4%BA%94%E9%81%93%E5%8F%A3/" style="font-size: 1.1em; color: #999">五道口</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" style="font-size: 1.33em; color: #99a2af">数据结构</a> <a href="/tags/RDMA/" style="font-size: 1.1em; color: #999">RDMA</a> <a href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E6%8F%90%E9%AB%98/" style="font-size: 1.47em; color: #99a8bc">难度·提高</a> <a href="/tags/%E6%96%87%E7%AB%A0%E6%94%B6%E8%97%8F/" style="font-size: 1.13em; color: #999a9c">文章收藏</a> <a href="/tags/%E6%B5%B7%E6%B7%80%E9%AB%98%E6%A0%A1/" style="font-size: 1.1em; color: #999">海淀高校</a> <a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/" style="font-size: 1.1em; color: #999">分布式训练</a> <a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/" style="font-size: 1.21em; color: #999ea4">C++与基础</a> <a href="/tags/%E9%9A%BE%E5%BA%A6%C2%B7%E5%85%A5%E9%97%A8/" style="font-size: 1.19em; color: #999ca1">难度·入门</a> <a href="/tags/%E6%95%B0%E5%AD%A6/" style="font-size: 1.27em; color: #99a0a9">数学</a> <a href="/tags/vLLM/" style="font-size: 1.13em; color: #999a9c">vLLM</a> <a href="/tags/KMP/" style="font-size: 1.1em; color: #999">KMP</a> <a href="/tags/%E5%9B%BE%E8%AE%BA/" style="font-size: 1.3em; color: #99a1ac">图论</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline">
-      <i class="fas fa-archive"></i>
-      <span>归档</span>
-      <a class="card-more-btn" href="/archives/"
-            title="查看更多">
-            <i class="fas fa-angle-right"></i>
-          </a>
+        <a href="/" >全部笔记</a>
+        
+        <a href="/acm/" >算法</a>
+        
+        <a href="/llm/" >LLM</a>
+        
+        <a href="/notes/" >沿途拾记</a>
+        
+        <a href="/thoughts/" >我的杂谈</a>
+        
+        <a href="/archives/" >归档</a>
+        
+      </nav>
+      <div class="header-actions">
+        <a class="homepage-link" href="https://afywty.top/" target="_blank" rel="noopener">关于我</a>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深色模式" title="切换明暗模式"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+        <button class="icon-button menu-toggle" type="button" aria-label="展开导航" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
     </div>
+  </header>
+  <main id="main"><div class="catalog-wrap" data-catalog>
+  <section class="catalog-intro">
+    <p class="eyebrow">WTY’S NOTEBOOK</p>
+    <h1>学过的，试过的，<span>都记在这里。</span></h1>
+    <p class="intro-copy">从算法题解到大模型实验，记录推导、代码和跑过才知道的细节。<br class="desktop-break">也留一点地方，放下读到的观点和沿途的想法。</p>
+    <div class="catalog-stats"><span><strong>221</strong> 篇笔记</span><span><strong>4</strong> 个栏目</span><span>公式推导 · 实验记录 · 代码实践</span></div>
+  </section>
+  <div class="search-row">
+  <div class="search-box"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="note-search" type="search" aria-label="搜索笔记标题、分类和标签" placeholder="搜笔记、算法或关键词，比如 GRPO、并查集…" autocomplete="off"><kbd aria-hidden="true">/</kbd></div>
+  <button class="random-note soft-button" type="button">随便读一篇</button>
+</div>
+<p class="search-status" role="status" aria-live="polite" hidden></p>
+
   
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/12/">
-            <span class="card-archive-list-date">
-              十二月 2026
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/11/">
-            <span class="card-archive-list-date">
-              十一月 2026
-            </span>
-            <span class="card-archive-list-count">5</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/01/">
-            <span class="card-archive-list-date">
-              一月 2025
-            </span>
-            <span class="card-archive-list-count">13</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/12/">
-            <span class="card-archive-list-date">
-              十二月 2024
-            </span>
-            <span class="card-archive-list-count">11</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/11/">
-            <span class="card-archive-list-date">
-              十一月 2024
-            </span>
-            <span class="card-archive-list-count">11</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/10/">
-            <span class="card-archive-list-date">
-              十月 2024
-            </span>
-            <span class="card-archive-list-count">15</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/09/">
-            <span class="card-archive-list-date">
-              九月 2024
-            </span>
-            <span class="card-archive-list-count">9</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2024/08/">
-            <span class="card-archive-list-date">
-              八月 2024
-            </span>
-            <span class="card-archive-list-count">16</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">221</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-11T00:30:54.597Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2022 - 2026 By WTY</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div><div class="footer_custom_text">Copyright 爱飞鱼</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"></div><script src="/js/click-fireworks.js?v=20261024" defer></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
+  <div class="filter-bar" role="group" aria-label="按栏目筛选"><button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">全部 <span>221</span></button><button class="filter-chip" type="button" data-filter="LLM" aria-pressed="false">LLM <span>3</span></button><button class="filter-chip" type="button" data-filter="ACM" aria-pressed="false">算法与竞赛 <span>215</span></button><button class="filter-chip" type="button" data-filter="沿途拾记" aria-pressed="false">沿途拾记 <span>3</span></button><button class="filter-chip" type="button" data-filter="我的杂谈" aria-pressed="false">我的杂谈 <span>0</span></button></div>
+  <div class="catalog-rule"><span>慢慢积累，常常翻看</span><span>按栏目整理</span></div>
+  
+  <section class="note-group" data-section="LLM">
+    <header class="group-header"><div><h2><span class="section-icon" aria-hidden="true">✳</span>大模型与实验<span class="group-count">3</span></h2><p>大语言模型的学习、研究与实践。</p></div><a class="text-link" href="/llm/">进入栏目</a></header>
+    <div class="note-grid">
+<article class="note-card" data-search="a800 与 h20 上的模型部署：cuda 兼容性与故障归因 基于两套 gpu 环境的实测，分析驱动库选择、设备编号、显存预算、原生扩展与算子编译，并讨论运行中断时如何限定根因。 cuda vllm 工程复现 llm 模型训练" data-note-id="8fa8153e">
+  <div class="card-top"><span class="topic-label">模型训练</span><time datetime="2026-11-17">2026-11-17</time></div>
+  <h3 class="note-title"><a href="/posts/8fa8153e.html">A800 与 H20 上的模型部署：CUDA 兼容性与故障归因</a></h3>
+  <p class="note-excerpt">基于两套 GPU 环境的实测，分析驱动库选择、设备编号、显存预算、原生扩展与算子编译，并讨论运行中断时如何限定根因。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/CUDA/">CUDA</a><a href="/tags/vLLM/">vLLM</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="gpu 多了，训练就会更快吗？读懂单节点、多节点与 rdma 从同一间办公室和两间办公室的协作说起，看懂单机多卡、跨节点通信、tcp socket 与 rdma，再解释一次训练整步耗时减半的实测。 工程复现 分布式训练 nccl rdma llm 模型训练" data-note-id="1d3e71a4">
+  <div class="card-top"><span class="topic-label">模型训练</span><time datetime="2026-11-16">2026-11-16</time></div>
+  <h3 class="note-title"><a href="/posts/1d3e71a4.html">GPU 多了，训练就会更快吗？读懂单节点、多节点与 RDMA</a></h3>
+  <p class="note-excerpt">从同一间办公室和两间办公室的协作说起，看懂单机多卡、跨节点通信、TCP Socket 与 RDMA，再解释一次训练整步耗时减半的实测。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%B7%A5%E7%A8%8B%E5%A4%8D%E7%8E%B0/">工程复现</a><a href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83/">分布式训练</a></div><span class="read-time">14 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="两步 grpo 跑完了，进程却在退出时崩了 七张卡跑 qwen3-1.7b，步数走完了，参数动了吗？从 cuda 803、256 tokens 截断到最后的进程退出，记录每一步怎么查。 vllm 工程复现 grpo llm 模型训练" data-note-id="d1b0b961">
+  <div class="card-top"><span class="topic-label">模型训练</span><time datetime="2026-11-02">2026-11-02</time></div>
+  <h3 class="note-title"><a href="/posts/d1b0b961.html">两步 GRPO 跑完了，进程却在退出时崩了</a></h3>
+  <p class="note-excerpt">七张卡跑 Qwen3-1.7B，步数走完了，参数动了吗？从 CUDA 803、256 tokens 截断到最后的进程退出，记录每一步怎么查。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/vLLM/">vLLM</a><a href="/tags/%E5%B7%A5%E7%A8%8B%E5%A4%8D%E7%8E%B0/">工程复现</a></div><span class="read-time">11 分钟</span></div>
+</article>
+</div><button class="show-more soft-button" type="button" hidden>展开其余笔记</button>
+  </section>
+  <section class="note-group" data-section="ACM">
+    <header class="group-header"><div><h2><span class="section-icon" aria-hidden="true">⌘</span>算法与竞赛<span class="group-count">215</span></h2><p>算法学习、竞赛题解与训练记录。</p></div><a class="text-link" href="/acm/">进入栏目</a></header>
+    <div class="note-grid">
+<article class="note-card" data-search="starrycoding周赛  难度·进阶 比赛题解 acm 比赛题解" data-note-id="1828b237">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2025-01-31">整理于 2025-01-31</time></div>
+  <h3 class="note-title"><a href="/posts/1828b237.html">starrycoding周赛</a></h3>
+  <p class="note-excerpt">E题：题意：给定一个数组，你有两个操作，第一个操作是对任意前缀减去一个数，第二个操作是对任意后缀减去一个数。现在希望你用这两个操作将这两个数都变成0，要求操作次数最少，无解情况需要判断。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二维和一维坐标相互转换  c++与基础 难度·入门 acm c++与基础" data-note-id="78fd8a54">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-31">整理于 2025-01-31</time></div>
+  <h3 class="note-title"><a href="/posts/78fd8a54.html">二维和一维坐标相互转换</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二维vector的使用  c++与基础 难度·入门 acm c++与基础" data-note-id="da2645d">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-28">整理于 2025-01-28</time></div>
+  <h3 class="note-title"><a href="/posts/da2645d.html">二维vector的使用</a></h3>
+  <p class="note-excerpt">https://blog.csdn.net/m0_57298796/article/details/123952640 简单来说，必须给出具体行数，以及列的详细类型信息</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="关于位运算的一些需要搞清楚的边界  c++与基础 难度·入门 acm c++与基础" data-note-id="692da4c5">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-26">整理于 2025-01-26</time></div>
+  <h3 class="note-title"><a href="/posts/692da4c5.html">关于位运算的一些需要搞清楚的边界</a></h3>
+  <p class="note-excerpt">最大的 int 型整数在二进制形式下表示为 0111 1111 1111 1111 1111 1111 1111 1111。这是一个 32 位的二进制数，其中最高位为符号位（0 表示正数），其余的位全部为 1。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="关于char数组的字符串  c++与基础 难度·入门 acm c++与基础" data-note-id="c487264e">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-23">整理于 2025-01-23</time></div>
+  <h3 class="note-title"><a href="/posts/c487264e.html">关于char数组的字符串</a></h3>
+  <p class="note-excerpt">在 C/C++ 中，&#39;\0&#39; 和 0 是等价的。它们都表示数值零。 &#39;\0&#39; 是一个字符常量，表示 ASCII 值为零的空字符（null character）。在字符串中，&#39;\0&#39; 用作字符串的结束标志。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="输入输出处理  c++与基础 难度·入门 acm c++与基础" data-note-id="e2f7548d">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-20">整理于 2025-01-20</time></div>
+  <h3 class="note-title"><a href="/posts/e2f7548d.html">输入输出处理</a></h3>
+  <p class="note-excerpt">cin.tie(0) 的作用是取消 cin 与 cout 的绑定，默认情况下，当使用 cin 进行输入操作时，会先执行 cout 的缓冲输出。使用 cin.tie(0) 可以将 cin 和 cout 解绑，让它们可以独立地进行操作，从而提高…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="输入输出处理(1)  c++与基础 难度·入门 acm c++与基础" data-note-id="5913264a">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-18">整理于 2025-01-18</time></div>
+  <h3 class="note-title"><a href="/posts/5913264a.html">输入输出处理(1)</a></h3>
+  <p class="note-excerpt">cin.tie(0) 的作用是取消 cin 与 cout 的绑定，默认情况下，当使用 cin 进行输入操作时，会先执行 cout 的缓冲输出。使用 cin.tie(0) 可以将 cin 和 cout 解绑，让它们可以独立地进行操作，从而提高…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一些常用到的有用知识  c++与基础 难度·入门 acm c++与基础" data-note-id="fb088f6a">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-15">整理于 2025-01-15</time></div>
+  <h3 class="note-title"><a href="/posts/fb088f6a.html">一些常用到的有用知识</a></h3>
+  <p class="note-excerpt">log(2,1000000)=19.931568569324174087221916576936341055188988358147483672328538374... 1MB = 1024KB 1KB = 1024B 1B(byte,字节…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一些常用到的有用知识(1)  c++与基础 难度·入门 acm c++与基础" data-note-id="ba70132f">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-12">整理于 2025-01-12</time></div>
+  <h3 class="note-title"><a href="/posts/ba70132f.html">一些常用到的有用知识(1)</a></h3>
+  <p class="note-excerpt">1MB = 1024KB 1KB = 1024B 1B(byte,字节)=8b(bit,比特). (一个int四字节 不用考虑bit换算，我们全部统一成B进行计算。256mb可以开67,108,864个int,6.7*1e7大约，longl…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="比赛环境配置及测试  难度·基础 c++与基础 acm c++与基础" data-note-id="98ff3a70">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-09">整理于 2025-01-09</time></div>
+  <h3 class="note-title"><a href="/posts/98ff3a70.html">比赛环境配置及测试</a></h3>
+  <p class="note-excerpt">配置：注意打开:Run In Terminal设置，不然无法手动输入 编译命令可加参数： 其他配置：Settings 初始化模板： 1.GNU C++ 版本及64位测试： 2.速度测试：8e9级别</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="常用数学库函数  难度·基础 c++与基础 acm c++与基础" data-note-id="f6229479">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-07">整理于 2025-01-07</time></div>
+  <h3 class="note-title"><a href="/posts/f6229479.html">常用数学库函数</a></h3>
+  <p class="note-excerpt">对于c++对数函数的记录： C++函数__lg()和log2()都是用于计算以2为底的对数的函数，但它们有些地方是不同的。__lg()函数是一个非标准的函数，只在部分编译器中支持，它返回一个整数值，表示输入参数的二进制表示中最高位1的位置（…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="关于浮点数误差以及四舍五入  难度·基础 c++与基础 acm c++与基础" data-note-id="5b7b9db4">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-04">整理于 2025-01-04</time></div>
+  <h3 class="note-title"><a href="/posts/5b7b9db4.html">关于浮点数误差以及四舍五入</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="int128  难度·基础 c++与基础 acm c++与基础" data-note-id="bcbd629e">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2025-01-01">整理于 2025-01-01</time></div>
+  <h3 class="note-title"><a href="/posts/bcbd629e.html">int128</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="lambda 函数(也叫 lambda 表达式)。  难度·基础 c++与基础 acm c++与基础" data-note-id="4a233e3d">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2024-12-30">整理于 2024-12-30</time></div>
+  <h3 class="note-title"><a href="/posts/4a233e3d.html">Lambda 函数(也叫 Lambda 表达式)。</a></h3>
+  <p class="note-excerpt">菜鸟教程链接： https://www.runoob.com/cplusplus/cpp-functions.html Lambda 表达式把函数看作对象。Lambda 表达式可以像对象一样使用，比如可以将它们赋给变量和作为参数传递，还可以…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="5157  难度·基础 基础算法 acm 基础算法" data-note-id="d9943f91">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-12-27">整理于 2024-12-27</time></div>
+  <h3 class="note-title"><a href="/posts/d9943f91.html">5157</a></h3>
+  <p class="note-excerpt">https://www.acwing.com/problem/content/5157/ 利用贡献思想入门的一道题，对于看起来复杂的问题，我们去考虑每一个元素在每一轮中的贡献，如果这道题不理解了可以去看视频讲解，里面说的非常明晰。 在本题实…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="离散化  难度·基础 基础算法 acm 基础算法" data-note-id="515818b4">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-12-24">整理于 2024-12-24</time></div>
+  <h3 class="note-title"><a href="/posts/515818b4.html">离散化</a></h3>
+  <p class="note-excerpt">离散化是一种数据处理的技巧，本质上可以看成是一种 哈希，其保证数据在哈希以后仍然保持原来的全/偏序关系。 https://oi-wiki.org/misc/discrete/ 通俗地讲就是当有些数据因为本身很大或者类型不支持，自身无法作为数…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="维护除了自己外的最大值  难度·基础 基础算法 acm 基础算法" data-note-id="60cbacb1">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-12-22">整理于 2024-12-22</time></div>
+  <h3 class="note-title"><a href="/posts/60cbacb1.html">维护除了自己外的最大值</a></h3>
+  <p class="note-excerpt">1的实现</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="无容量限制的出栈序列验证——模拟  难度·基础 基础算法 acm 基础算法" data-note-id="ea3c3b0a">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-12-19">整理于 2024-12-19</time></div>
+  <h3 class="note-title"><a href="/posts/ea3c3b0a.html">无容量限制的出栈序列验证——模拟</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="约瑟夫问题模拟  难度·基础 基础算法 acm 基础算法" data-note-id="e41dfa8b">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-12-16">整理于 2024-12-16</time></div>
+  <h3 class="note-title"><a href="/posts/e41dfa8b.html">约瑟夫问题模拟</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="不带权并查集——jly  数据结构 难度·基础 acm 数据结构" data-note-id="a22bffbd">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-12-11">整理于 2024-12-11</time></div>
+  <h3 class="note-title"><a href="/posts/a22bffbd.html">不带权并查集——jly</a></h3>
+  <p class="note-excerpt">使用示例：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="经典数据结构问题  数据结构 难度·专题 acm 数据结构" data-note-id="cecfa4d9">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-12-08">整理于 2024-12-08</time></div>
+  <h3 class="note-title"><a href="/posts/cecfa4d9.html">经典数据结构问题</a></h3>
+  <p class="note-excerpt">静态区间颜色数 静态区间不同数之和 静态二维数点:多次询问一个矩形内有多少个点 矩形面积并：扫描线维护最小值出现次数 静态区间mex:注意线段树的单点修改是赋值操作 找到每个数都出现k次的区间数量</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">107 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="链表  数据结构 难度·基础 acm 数据结构" data-note-id="2362a8ea">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-12-08">整理于 2024-12-08</time></div>
+  <h3 class="note-title"><a href="/posts/2362a8ea.html">链表</a></h3>
+  <p class="note-excerpt">单链表 双链表</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最基础树状数组  数据结构 难度·基础 acm 数据结构" data-note-id="7d5ff616">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-12-05">整理于 2024-12-05</time></div>
+  <h3 class="note-title"><a href="/posts/7d5ff616.html">最基础树状数组</a></h3>
+  <p class="note-excerpt">1.单点加 2.前缀和查询</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="st 表  数据结构 难度·基础 acm 数据结构" data-note-id="9e993aa5">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-12-03">整理于 2024-12-03</time></div>
+  <h3 class="note-title"><a href="/posts/9e993aa5.html">ST 表</a></h3>
+  <p class="note-excerpt">初始版</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最大子序列和  难度·基础 动态规划 acm 动态规划" data-note-id="cf78f348">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-11-30">整理于 2024-11-30</time></div>
+  <h3 class="note-title"><a href="/posts/cf78f348.html">最大子序列和</a></h3>
+  <p class="note-excerpt">没怎么改的std</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="染色法判定二分图  难度·基础 图论 acm 图论" data-note-id="c6091b98">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-27">整理于 2024-11-27</time></div>
+  <h3 class="note-title"><a href="/posts/c6091b98.html">染色法判定二分图</a></h3>
+  <p class="note-excerpt">debug过程：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="染色法判定二分图(1)  难度·基础 图论 acm 图论" data-note-id="6e1acb24">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-25">整理于 2024-11-25</time></div>
+  <h3 class="note-title"><a href="/posts/6e1acb24.html">染色法判定二分图(1)</a></h3>
+  <p class="note-excerpt">什么叫二分图 有两顶点集且图中每条边的的两个顶点分别位于两个顶点集中，每个顶点集中没有边直接相连接！ 说人话的定义：图中点通过移动能分成左右两部分，左侧的点只和右侧的点相连，右侧的点只和左侧的点相连。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="拓扑排序  难度·基础 图论 acm 图论" data-note-id="fb40efc5">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-22">整理于 2024-11-22</time></div>
+  <h3 class="note-title"><a href="/posts/fb40efc5.html">拓扑排序</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="网格图上问题  难度·基础 图论 acm 图论" data-note-id="d8850d48">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-19">整理于 2024-11-19</time></div>
+  <h3 class="note-title"><a href="/posts/d8850d48.html">网格图上问题</a></h3>
+  <p class="note-excerpt">2024天梯赛L3-1https://pintia.cn/problem-sets/994805046380707840/exam/problems/1781658570803388428?type=7&amp;page=1</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最短路  难度·基础 图论 acm 图论" data-note-id="f216fabe">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-16">整理于 2024-11-16</time></div>
+  <h3 class="note-title"><a href="/posts/f216fabe.html">最短路</a></h3>
+  <p class="note-excerpt">单源最短路： 求一个点到其他点的最短路 多源最短路： 求任意两个点的最短路 稠密图用邻接矩阵存，稀疏图用邻接表存储。 稠密图： m 和 n2 一个级别 稀疏图： m 和 n 一个级别</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最短路floyd  难度·基础 图论 acm 图论" data-note-id="efc5e5e7">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-14">整理于 2024-11-14</time></div>
+  <h3 class="note-title"><a href="/posts/efc5e5e7.html">最短路Floyd</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最小生成树  难度·基础 图论 acm 图论" data-note-id="9acb5cb3">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-11">整理于 2024-11-11</time></div>
+  <h3 class="note-title"><a href="/posts/9acb5cb3.html">最小生成树</a></h3>
+  <p class="note-excerpt">假设 表示图中点数， 表示图中边数。 时间复杂度 。 核心思想：每次挑一条与当前集合相连的最短边。 适用于稀疏图，时间复杂度 。 核心思想：从小到大挑不多余的边。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="bellman-ford算法理解  难度·基础 图论 acm 图论" data-note-id="98c51b99">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-11-08">整理于 2024-11-08</time></div>
+  <h3 class="note-title"><a href="/posts/98c51b99.html">bellman-ford算法理解</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二叉树给出先序和中序遍历序列，求和树   要求输出中序遍历序列；  难度·基础 树上算法 acm 树上算法" data-note-id="4f0d28e2">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-11-06">整理于 2024-11-06</time></div>
+  <h3 class="note-title"><a href="/posts/4f0d28e2.html">二叉树给出先序和中序遍历序列，求和树   要求输出中序遍历序列；</a></h3>
+  <p class="note-excerpt">#include &lt;bits/stdc++.h&gt; using namespace std; #define ll long long //# define int long long #define ull unsigned long lo…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二叉树扩展先序遍历转中序遍历  难度·基础 树上算法 acm 树上算法" data-note-id="1ff53043">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-11-03">整理于 2024-11-03</time></div>
+  <h3 class="note-title"><a href="/posts/1ff53043.html">二叉树扩展先序遍历转中序遍历</a></h3>
+  <p class="note-excerpt">利用前序遍历的特性，如果左子树不空，下一个一定是左节点，不然就是# 因为是转中序遍历，就在两次遍历之间输出</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二叉树已经知道先序中序推后序  难度·基础 树上算法 acm 树上算法" data-note-id="bd001d9e">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-31">整理于 2024-10-31</time></div>
+  <h3 class="note-title"><a href="/posts/bd001d9e.html">二叉树已经知道先序中序推后序</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="给出中序和按层遍历，求该树的先序遍历，后序遍历，叶子结点。  难度·基础 树上算法 acm 树上算法" data-note-id="d24e30de">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-29">整理于 2024-10-29</time></div>
+  <h3 class="note-title"><a href="/posts/d24e30de.html">给出中序和按层遍历，求该树的先序遍历，后序遍历，叶子结点。</a></h3>
+  <p class="note-excerpt">一切的核心是怎么利用中序和按层遍历构建二叉树？</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树的重心  难度·基础 树上算法 acm 树上算法" data-note-id="a5c898a">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-26">整理于 2024-10-26</time></div>
+  <h3 class="note-title"><a href="/posts/a5c898a.html">树的重心</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="每天干了啥？  训练记录 acm 训练记录" data-note-id="4604f3c8">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2024-10-25">整理于 2024-10-25</time></div>
+  <h3 class="note-title"><a href="/posts/4604f3c8.html">每天干了啥？</a></h3>
+  <p class="note-excerpt">每天干了啥？</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="完全二叉树的公共父结点  难度·基础 树上算法 acm 树上算法" data-note-id="76dac8fe">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-23">整理于 2024-10-23</time></div>
+  <h3 class="note-title"><a href="/posts/76dac8fe.html">完全二叉树的公共父结点</a></h3>
+  <p class="note-excerpt">1.有点后序遍历的思想，就是先把左子树，右子树的结果算出来，然后合并到根节点。 2.合并时四种情况分类讨论. 3.对于遇到要找的点就可以直接返回，不管另一个点在这个点下面还是在别的子树上，都是正确的</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="虚树  难度·专题 树上算法 acm 树上算法" data-note-id="c15ecfc4">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-23">整理于 2024-10-23</time></div>
+  <h3 class="note-title"><a href="/posts/c15ecfc4.html">虚树</a></h3>
+  <p class="note-excerpt">模板： 题意：给定一颗树，q次查询，每次查询k个点，每个边有砍断的代价，求最少砍断多少条边使得这k个点都无法到达1号根节点。保证 Sol：对于这样的询问点集总和有保证的，可以考虑虚树。对于k个关键点，虚数最多2k个点，这样总和还是级别的，复…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">43 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="为什么树的dfs不需要vis数组，只需要维护父节点就可以？  难度·基础 树上算法 acm 树上算法" data-note-id="572bc114">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-20">整理于 2024-10-20</time></div>
+  <h3 class="note-title"><a href="/posts/572bc114.html">为什么树的dfs不需要vis数组，只需要维护父节点就可以？</a></h3>
+  <p class="note-excerpt">无向图无环的，无环的图总是可以展成树的形式。 然后考虑无向图，顶多有回边指向父节点。不可能有回边指向祖先。更不可能有横向边，因为无环啊。所以只需要考虑指向父节点的回边就可以无需使用Vis。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="字符串哈希  难度·基础 字符串 acm 字符串" data-note-id="51e82117">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-10-18">整理于 2024-10-18</time></div>
+  <h3 class="note-title"><a href="/posts/51e82117.html">字符串哈希</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="字符串哈希学习笔记  难度·基础 字符串 acm 字符串" data-note-id="72aa3132">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-10-15">整理于 2024-10-15</time></div>
+  <h3 class="note-title"><a href="/posts/72aa3132.html">字符串哈希学习笔记</a></h3>
+  <p class="note-excerpt">板子：传入0base即可</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="trie字典树  难度·基础 字符串 acm 字符串" data-note-id="a9b036b6">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-10-12">整理于 2024-10-12</time></div>
+  <h3 class="note-title"><a href="/posts/a9b036b6.html">trie字典树</a></h3>
+  <p class="note-excerpt">如果求最小异或对，除了字典树外，有一个结论：n个数求最小异或对，排序后，一定是相邻的一对数。因为一个数和次小数，次次小数来异或，后者高位不同的多。 最小异或对必定是n个点排完序后，相邻两个点产生的异或值中的一个 给出证明 https://b…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="5156  数学 难度·基础 acm 数学" data-note-id="ae930f07">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-10-10">整理于 2024-10-10</time></div>
+  <h3 class="note-title"><a href="/posts/ae930f07.html">5156</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树上背包  难度·提高 树上算法 acm 树上算法" data-note-id="43d5793c">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-10-08">整理于 2024-10-08</time></div>
+  <h3 class="note-title"><a href="/posts/43d5793c.html">树上背包</a></h3>
+  <p class="note-excerpt">1.https://www.luogu.com.cn/problem/P1122给定一棵树，每个点有点权，可能为负，求最大权值联通块。 Sol：我们考虑以1为根。树定向后对于任意一个连通块来说，他的形态也一定是一棵树，我们考虑在它的根上会计…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">22 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="矩阵乘法  数学 难度·基础 acm 数学" data-note-id="4ad33c6a">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-10-07">整理于 2024-10-07</time></div>
+  <h3 class="note-title"><a href="/posts/4ad33c6a.html">矩阵乘法</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="容斥原理应用acwing890借鉴题解  数学 难度·基础 acm 数学" data-note-id="3c2dfe70">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-10-04">整理于 2024-10-04</time></div>
+  <h3 class="note-title"><a href="/posts/3c2dfe70.html">容斥原理应用Acwing890借鉴题解</a></h3>
+  <p class="note-excerpt">简单的容斥原理介绍请看下图： 简单的容斥原理介绍请看下图： 本题思路： 将题目所给出的m个数可以看成是m位的二进制数，例如 当p[N]={2,3}时，此时会有01,10,11三种情况 而二进制的第零位表示的是p[0]上面的数字2,第1位表示…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="质因数分解  数学 难度·基础 acm 数学" data-note-id="e7d92776">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-10-02">整理于 2024-10-02</time></div>
+  <h3 class="note-title"><a href="/posts/e7d92776.html">质因数分解</a></h3>
+  <p class="note-excerpt">acwing的最基础模板 https://www.acwing.com/blog/content/406/ 知乎大佬给的各种数据范围模板大全：https://zhuanlan.zhihu.com/p/591377294 对于其中的一部分进行…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="atcoder beginner contest 373  动态规划 acm 动态规划" data-note-id="2c72ca3">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-09-29">整理于 2024-09-29</time></div>
+  <h3 class="note-title"><a href="/posts/2c72ca3.html">Atcoder Beginner Contest 373</a></h3>
+  <p class="note-excerpt">完全背包改编，背包体积3000，3000个物品，物品价值系数,选个物品会获得 ，最大化背包价值</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="trick——1和2可达性系列  基础算法 acm 基础算法" data-note-id="9c5a2d2d">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-25">整理于 2024-09-25</time></div>
+  <h3 class="note-title"><a href="/posts/9c5a2d2d.html">trick——1和2可达性系列</a></h3>
+  <p class="note-excerpt">题源：https://www.luogu.com.cn/problem/P3514 带修改加强：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 784 (div. 4)  比赛题解 难度·基础 acm 比赛题解" data-note-id="4bd1638e">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-09-24">整理于 2024-09-24</time></div>
+  <h3 class="note-title"><a href="/posts/4bd1638e.html">Codeforces Round 784 (Div. 4)</a></h3>
+  <p class="note-excerpt">感觉是所有cf里简单的一场了</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="分治初步  难度·进阶 基础算法 acm 基础算法" data-note-id="ea185c20">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-13">整理于 2024-09-13</time></div>
+  <h3 class="note-title"><a href="/posts/ea185c20.html">分治初步</a></h3>
+  <p class="note-excerpt">2，先审核一遍代码，出现了没有调用函数，只打个括号的情况，没有报错，需要注意 Codeforces Round 656 (Div. 3) D 定义：字符串 为一个（c 为一个字符）时，必须满足：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="贡献法解决子串问题  难度·进阶 基础算法 acm 基础算法" data-note-id="23933791">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-10">整理于 2024-09-10</time></div>
+  <h3 class="note-title"><a href="/posts/23933791.html">贡献法解决子串问题</a></h3>
+  <p class="note-excerpt">对于一个字符串 ，我们定义 的分值 为 中恰好出现一次的字符个数。 例如 ，, 。 现在给定一个字符串 （长度为 ），请你计算对于所有 的非空子串 ， 的和是多少。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="aaato do list  训练记录 acm 训练记录" data-note-id="3b2ae474">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2024-09-09">整理于 2024-09-09</time></div>
+  <h3 class="note-title"><a href="/posts/3b2ae474.html">AAATo do list</a></h3>
+  <p class="note-excerpt">1.子序列自动机 2.子序列计数https://www.luogu.com.cn/problem/P3193 https://codeforces.com/gym/105336/attachments D题</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="和为k的连续子序列 存在吗  难度·进阶 基础算法 acm 基础算法" data-note-id="c25c7836">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-07">整理于 2024-09-07</time></div>
+  <h3 class="note-title"><a href="/posts/c25c7836.html">和为k的连续子序列 存在吗</a></h3>
+  <p class="note-excerpt">一筐题目： https://www.acwing.com/problem/content/description/4040/ 基础版本，只需要存在性并输出任意一组合法解 https://www.luogu.com.cn/problem/P3…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="交互题专题  难度·进阶 基础算法 acm 基础算法" data-note-id="2f5b7502">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-05">整理于 2024-09-05</time></div>
+  <h3 class="note-title"><a href="/posts/2f5b7502.html">交互题专题</a></h3>
+  <p class="note-excerpt">7次比较完成5个元素的排序： ​ 有五个数字，[a, b, c, d, e]，进行排序。以下排序均按从小到大进行排序：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="三分法  难度·进阶 基础算法 acm 基础算法" data-note-id="7481085d">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-09-02">整理于 2024-09-02</time></div>
+  <h3 class="note-title"><a href="/posts/7481085d.html">三分法</a></h3>
+  <p class="note-excerpt">整数的三分可能具有不确定性，可以通过改变while循环的条件while(l+3&lt;r)来缩小范围，再通过小范围暴力更新答案 wls的例题 https://codeforces.com/contest/1355/problem/E</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="双指针具有单调性  难度·进阶 基础算法 acm 基础算法" data-note-id="631fa1fb">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-08-30">整理于 2024-08-30</time></div>
+  <h3 class="note-title"><a href="/posts/631fa1fb.html">双指针具有单调性</a></h3>
+  <p class="note-excerpt">双指针的题目往往是看起来需要O（n),我们一般枚举一个指针，然后我们发现另一个指针不走回头路，不论是哪个方向，这样我们的时间复杂度就是O(n). 从例题来看: 所以i和j都是单调移动的 https://codeforces.com/cont…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">12 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一类区间查询对应答案具有单调性--维护前缀对应端点最大值  难度·进阶 基础算法 acm 基础算法" data-note-id="415ae054">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-08-28">整理于 2024-08-28</time></div>
+  <h3 class="note-title"><a href="/posts/415ae054.html">一类区间查询对应答案具有单调性--维护前缀对应端点最大值</a></h3>
+  <p class="note-excerpt">给定一个长度为 的数列 和一个非负整数 , 给定 次查询, 每次询问能否从某个区间 中选择两个数使得他们的异或等于 。 链接：https://ac.nowcoder.com/acm/contest/78292/F 来源：牛客网</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="ccf认证——202109-2  贡献的变化——差分维护，前缀和算答案  难度·进阶 基础算法 acm 基础算法" data-note-id="4d5e6051">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-08-25">整理于 2024-08-25</time></div>
+  <h3 class="note-title"><a href="/posts/4d5e6051.html">CCF认证——202109-2  贡献的变化——差分维护，前缀和算答案</a></h3>
+  <p class="note-excerpt">https://www.acwing.com/problem/content/4010/ http://118.190.20.162/view.page?gpid=T130 脑子一热抱着玩的心态试了一下三分，当然炸了，就当初认识三分了。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="带权并查集板子  数据结构 难度·进阶 acm 数据结构" data-note-id="c6cf29bf">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-22">整理于 2024-08-22</time></div>
+  <h3 class="note-title"><a href="/posts/c6cf29bf.html">带权并查集板子</a></h3>
+  <p class="note-excerpt">1.merge的时候只需要维护两个根节点的距离，利用的是合并时题目给的信息 2.find的时候更新维护是子节点到根的距离 3.需要加一个查询函数，因为距离数组是开在结构体内部的。 对于一个长度为 的整数数列 ，小蓝想知道下标 到 的部分和…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="单调栈  数据结构 难度·进阶 acm 数据结构" data-note-id="16518a5d">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-19">整理于 2024-08-19</time></div>
+  <h3 class="note-title"><a href="/posts/16518a5d.html">单调栈</a></h3>
+  <p class="note-excerpt">现在你在楼 ，请求出跳到楼 最少要跳几次。 给一个生成序列，建出一棵笛卡尔树，求字典序最小的可以得到相同笛卡尔树的生成序列(</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛round56  难度·进阶 比赛题解 acm 比赛题解" data-note-id="a5ac9e0c">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-08-19">整理于 2024-08-19</time></div>
+  <h3 class="note-title"><a href="/posts/a5ac9e0c.html">牛客周赛round56</a></h3>
+  <p class="note-excerpt">C.给定一个c，要求在给定范围内构造a,b满足.要求值域在1-1e9 Sol:本题的范围比较宽松，只需要构造1，c^1.注意到1e9情况有些特殊，我们特判即可。 思考：如果范围限定到如何寻找b和c，考虑从二进制位考虑？</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="atcoder beginner contest 367  难度·进阶 比赛题解 acm 比赛题解" data-note-id="9364694a">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-08-18">整理于 2024-08-18</time></div>
+  <h3 class="note-title"><a href="/posts/9364694a.html">AtCoder Beginner Contest 367</a></h3>
+  <p class="note-excerpt">待补：ABC 367 G 题解 - spdarkle - 博客园 (cnblogs.com) D.一个湖周围有 个休息区。 这些休息区按顺时针顺序编号为 、 、......、 。 从休息区 顺时针走到休息区 需要 步。(其中休息区 指的是休…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="利用优先队列维护序列前k大的和  数据结构 难度·进阶 acm 数据结构" data-note-id="afb59531">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-17">整理于 2024-08-17</time></div>
+  <h3 class="note-title"><a href="/posts/afb59531.html">利用优先队列维护序列前k大的和</a></h3>
+  <p class="note-excerpt">注意排序的技巧</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="逆序对——权值树状数组+离散化  数据结构 难度·进阶 acm 数据结构" data-note-id="d27c536f">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-14">整理于 2024-08-14</time></div>
+  <h3 class="note-title"><a href="/posts/d27c536f.html">逆序对——权值树状数组+离散化</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="atcoder beginner contest 366  难度·提高 比赛题解 acm 比赛题解" data-note-id="e46359dc">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-08-11">整理于 2024-08-11</time></div>
+  <h3 class="note-title"><a href="/posts/e46359dc.html">AtCoder Beginner Contest 366</a></h3>
+  <p class="note-excerpt">D.三维前缀和板子，预处理可以选择不容斥查询的时候只能容斥 E.给你一个二维平面上的 点 和一个非负整数 。求 使得 的整数对的个数。 Sol:考虑横纵坐标显然独立，根据数据范围我们可以枚举一维，快速查询另一维。我们需要快速得到的是一个一维…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="普通对顶堆  数据结构 难度·进阶 acm 数据结构" data-note-id="d860667d">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-11">整理于 2024-08-11</time></div>
+  <h3 class="note-title"><a href="/posts/d860667d.html">普通对顶堆</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="算法学习——带权并查集dls版本  数据结构 难度·进阶 acm 数据结构" data-note-id="4fc43d7a">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-09">整理于 2024-08-09</time></div>
+  <h3 class="note-title"><a href="/posts/4fc43d7a.html">算法学习——带权并查集dls版本</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 964 (div. 4)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="f0969b96">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-08-08">整理于 2024-08-08</time></div>
+  <h3 class="note-title"><a href="/posts/f0969b96.html">Codeforces Round 964 (Div. 4)</a></h3>
+  <p class="note-excerpt">B.如何优雅的暴力？ 题意：总共四张牌，每个人分两张牌，进行两轮游戏。每轮游戏双方各出一张牌，谁大谁win。在所有可能的抽卡结果和出牌顺序中，alice能win的数量。win定义为两场全胜</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="维护集合最值和集合全体加  数据结构 难度·进阶 acm 数据结构" data-note-id="e5b5491f">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-06">整理于 2024-08-06</time></div>
+  <h3 class="note-title"><a href="/posts/e5b5491f.html">维护集合最值和集合全体加</a></h3>
+  <p class="note-excerpt">维护集合最值和集合全体加 你有一个可重集合初始有n个数，有4种操作， 进一步考虑另一个可以使用这个模型的问题。一个vector，动态在尾部增加数，删除数，边操作边求后缀和最小值 怎么转化的？</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="线段树  数据结构 难度·进阶 acm 数据结构" data-note-id="8893d943">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-03">整理于 2024-08-03</time></div>
+  <h3 class="note-title"><a href="/posts/8893d943.html">线段树</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="线段树模板区间加（含懒标记）  数据结构 难度·进阶 acm 数据结构" data-note-id="7463b265">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-08-01">整理于 2024-08-01</time></div>
+  <h3 class="note-title"><a href="/posts/7463b265.html">线段树模板区间加（含懒标记）</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一类链式并查集问题  数据结构 难度·进阶 acm 数据结构" data-note-id="1875215d">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-07-29">整理于 2024-07-29</time></div>
+  <h3 class="note-title"><a href="/posts/1875215d.html">一类链式并查集问题</a></h3>
+  <p class="note-excerpt">链接：https://ac.nowcoder.com/acm/contest/69510/G 来源：牛客网 你在一个星球上，外星人amiloac想让你管理一条河流，该河流有段，每两段之间有一个挡板隔开，每一段都有各自的颜色。你需要管理天，每…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">10 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="sdut oj——基于hh的项链的维护区间种类数  数据结构 难度·进阶 acm 数据结构" data-note-id="8d705e88">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-07-23">整理于 2024-07-23</time></div>
+  <h3 class="note-title"><a href="/posts/8d705e88.html">SDUT OJ——基于hh的项链的维护区间种类数</a></h3>
+  <p class="note-excerpt">给定一个长度为 的序列 和 次询问，对于第 次询问给定两个正整数 ，判断 是否为合法序列。 定义：若区间 中存在一个数 出现在 或 中则为不合法序列。 输入的第一行包含两个正整数 输入的第二行包含 个数</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 960 (div. 2)a e  难度·提高 比赛题解 acm 比赛题解" data-note-id="2095917c">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-07-21">整理于 2024-07-21</time></div>
+  <h3 class="note-title"><a href="/posts/2095917c.html">Codeforces Round 960 (Div. 2)A E</a></h3>
+  <p class="note-excerpt">Sol:赛时1min猜了个错解，只看最大值，只看最大值的出现次数，回来发现wa了。如果最大值出现偶数次，但次大值出现奇数次，先手也能win。递归考虑这个过程我们发现只需要统计所有数出现次数的奇偶性。只要出现一个奇数先手就能win，策略是从最…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 960 (div. 2)a-e  难度·提高 比赛题解 acm 比赛题解" data-note-id="73d95a8b">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-07-21">整理于 2024-07-21</time></div>
+  <h3 class="note-title"><a href="/posts/73d95a8b.html">Codeforces Round 960 (Div. 2)A-E</a></h3>
+  <p class="note-excerpt">Sol:赛时1min猜了个错解，只看最大值，只看最大值的出现次数，回来发现wa了。如果最大值出现偶数次，但次大值出现奇数次，先手也能win。递归考虑这个过程我们发现只需要统计所有数出现次数的奇偶性。只要出现一个奇数先手就能win，策略是从最…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="stl的妙用  数据结构 难度·进阶 acm 数据结构" data-note-id="294436d6">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-07-21">整理于 2024-07-21</time></div>
+  <h3 class="note-title"><a href="/posts/294436d6.html">stl的妙用</a></h3>
+  <p class="note-excerpt">题意：你可以进行以下操作 思路：首先我们要知道一个性质(重要!)：两个数差值越小，异或值也越小。 那么我们要求异或最小值，那么答案一定在排序后相邻两个数中产生。 为了便于写，防止在set里面找不到的情况出现，我们手动插入下界和上界。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛 round 51  难度·进阶 比赛题解 acm 比赛题解" data-note-id="c04d35b0">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-07-15">整理于 2024-07-15</time></div>
+  <h3 class="note-title"><a href="/posts/c04d35b0.html">牛客周赛 Round 51</a></h3>
+  <p class="note-excerpt">从(1,1)走到(n,n)，定义路径权值为路径上经过的点权中最大值，求所有路径中的最小路径权值。 F:链接：https://ac.nowcoder.com/acm/contest/86034/F 给定一个数组，有 次询问，每次询问给定一个区…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛 round 51题解  难度·进阶 比赛题解 acm 比赛题解" data-note-id="70288513">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-07-15">整理于 2024-07-15</time></div>
+  <h3 class="note-title"><a href="/posts/70288513.html">牛客周赛 Round 51题解</a></h3>
+  <p class="note-excerpt">从(1,1)走到(n,n)，定义路径权值为路径上经过的点权中最大值，求所有路径中的最小路径权值。 F:链接：https://ac.nowcoder.com/acm/contest/86034/F 给定一个数组，有 次询问，每次询问给定一个区…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="贡献法+经典背包+费马小定理  难度·进阶 动态规划 acm 动态规划" data-note-id="3207e856">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-15">整理于 2024-07-15</time></div>
+  <h3 class="note-title"><a href="/posts/3207e856.html">贡献法+经典背包+费马小定理</a></h3>
+  <p class="note-excerpt">SDUT 校赛题目 给定正整数 ，计算 个元素的集合 ，所有非空子集和的乘积取模 后的结果。 一个正整数 ，代表集合大小。 例如 个元素的集合有 个非空子集，分别为 ，对子集内元素求和再乘积的结果就是</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="期望dp——用记忆化搜索  难度·进阶 动态规划 acm 动态规划" data-note-id="1e8ca1b">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-13">整理于 2024-07-13</time></div>
+  <h3 class="note-title"><a href="/posts/1e8ca1b.html">期望dp——用记忆化搜索</a></h3>
+  <p class="note-excerpt">期望dp，也叫概率dp 一般来说，期望dp找到正确的状态后，转移是比较容易想到的。 但一般情况下，状态一定是“可数”的 事实上，将问题直接作为dp的状态是最好的。 转移一般是递推，通常分两种，一种是从上一个状态转移得（填表法），另一种是转移…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一类哈密顿路径_回路为背景的状压dp  难度·进阶 动态规划 acm 动态规划" data-note-id="1033a034">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-10">整理于 2024-07-10</time></div>
+  <h3 class="note-title"><a href="/posts/1033a034.html">一类哈密顿路径_回路为背景的状压dp</a></h3>
+  <p class="note-excerpt">时间复杂度：O()</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="一类适合记忆化搜索的区间dp  难度·进阶 动态规划 acm 动态规划" data-note-id="1b068ffa">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-07">整理于 2024-07-07</time></div>
+  <h3 class="note-title"><a href="/posts/1b068ffa.html">一类适合记忆化搜索的区间dp</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最大子段和以及拓展  难度·进阶 动态规划 acm 动态规划" data-note-id="d90d19c2">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-05">整理于 2024-07-05</time></div>
+  <h3 class="note-title"><a href="/posts/d90d19c2.html">最大子段和以及拓展</a></h3>
+  <p class="note-excerpt">最终结果在 数组中线性扫描找出最大值： 表示以序列中第 个数字结尾的最大子段和。 转移方程分析： 在题目中，还需要给出具体是哪段子段和最大（即左端点和右端点）。 初始方法：先求出最大值，再排序所有符合最大值的子段，按题目要求取左端和右端尽可…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最长上升子序列  难度·进阶 动态规划 acm 动态规划" data-note-id="b5073ecc">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-07-02">整理于 2024-07-02</time></div>
+  <h3 class="note-title"><a href="/posts/b5073ecc.html">最长上升子序列</a></h3>
+  <p class="note-excerpt">我们讨论的是严格单调递增的LIS，然后考虑基本状态表示以i结尾的LIS长度。状态转移是 朴素 用树状数组优化求dp前缀最大值，我们开一个权值树状数组，c[i]表示以值i结尾的LIS长度，每次只需要先查询后更新即可。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="【模板】差分约束  难度·进阶 图论 acm 图论" data-note-id="15b07eac">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-29">整理于 2024-06-29</time></div>
+  <h3 class="note-title"><a href="/posts/15b07eac.html">【模板】差分约束</a></h3>
+  <p class="note-excerpt">的不等式组，求任意一组满足这个不等式组的解。 第一行为两个正整数 ，代表未知数的数量和不等式的数量。 接下来 行，每行包含三个整数 ，代表一个不等式 。 数据范围 对于 的数据，，，，。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二分图  难度·进阶 图论 acm 图论" data-note-id="973bc934">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-26">整理于 2024-06-26</time></div>
+  <h3 class="note-title"><a href="/posts/973bc934.html">二分图</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="欧拉路  难度·进阶 图论 acm 图论" data-note-id="cad745f">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-24">整理于 2024-06-24</time></div>
+  <h3 class="note-title"><a href="/posts/cad745f.html">欧拉路</a></h3>
+  <p class="note-excerpt">2018的国家集训队论文《欧拉图相关的生成与计数问题探究》 欧拉路径是满足恰经过所有边一次的通路 判别法则： 算法流程：感性理解：先找一条起点到终点的通路，然后不断回溯找环。 先用充要条件也就是度数和连通性去判断是不是存在欧拉路 ，存在的话…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">12 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="判负环——spfa  难度·进阶 图论 acm 图论" data-note-id="aad58836">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-21">整理于 2024-06-21</time></div>
+  <h3 class="note-title"><a href="/posts/aad58836.html">判负环——spfa</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="强连通分量  难度·进阶 图论 acm 图论" data-note-id="4b4a3d7">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-18">整理于 2024-06-18</time></div>
+  <h3 class="note-title"><a href="/posts/4b4a3d7.html">强连通分量</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="图论一般题合集  难度·进阶 图论 acm 图论" data-note-id="ed979e34">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-16">整理于 2024-06-16</time></div>
+  <h3 class="note-title"><a href="/posts/ed979e34.html">图论一般题合集</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">13 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最短路计数  难度·进阶 图论 acm 图论" data-note-id="fa5b931e">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-13">整理于 2024-06-13</time></div>
+  <h3 class="note-title"><a href="/posts/fa5b931e.html">最短路计数</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="spfa  难度·进阶 图论 acm 图论" data-note-id="33b8c865">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-06-08">整理于 2024-06-08</time></div>
+  <h3 class="note-title"><a href="/posts/33b8c865.html">SPFA</a></h3>
+  <p class="note-excerpt">SPFA 最短路:保证数据不存在负环的情况下，求1-n最短路 判断全局图中是不是存在负环 从顶点 1出发能到达的负环 给出一组包含 个不等式，有 个未知数的形如： 的不等式组，求任意一组满足这个不等式组的解。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="倍增求lca  难度·进阶 树上算法 acm 树上算法" data-note-id="7785d0e8">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-06-05">整理于 2024-06-05</time></div>
+  <h3 class="note-title"><a href="/posts/7785d0e8.html">倍增求lca</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="关于2024省赛的总结和我的当下问题和训练  训练记录 acm 训练记录" data-note-id="d75bced8">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2024-06-03">整理于 2024-06-03</time></div>
+  <h3 class="note-title"><a href="/posts/d75bced8.html">关于2024省赛的总结和我的当下问题和训练</a></h3>
+  <p class="note-excerpt">关于本次省赛的总结和我的当下问题和未来训练计划 前期：开场fzcdream签了A。我发现了F是签到，xorzj说了字典树的做法感觉很板，后来xorzj发现根据样例发现是直接找最大值就可以。过了F此时开了G数位dp，没有瞬间想到好的做法，队内…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="常用树上函数  难度·进阶 树上算法 acm 树上算法" data-note-id="a5678561">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-06-02">整理于 2024-06-02</time></div>
+  <h3 class="note-title"><a href="/posts/a5678561.html">常用树上函数</a></h3>
+  <p class="note-excerpt">给定k个点·，判断他们能不能被同一条链覆盖。（也就是能不能构成简单路径） Sol:找到链的两个端点p1,p2，链上的点x一定满足或者 前置题目：给定一棵树。从根出发把所有点都走一遍的最短距离。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树的直径——树形dp求法  难度·进阶 树上算法 acm 树上算法" data-note-id="de14d9c9">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-05-31">整理于 2024-05-31</time></div>
+  <h3 class="note-title"><a href="/posts/de14d9c9.html">树的直径——树形dp求法</a></h3>
+  <p class="note-excerpt">树上任意两节点之间最长的简单路径即为树的「直径」。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树的中心——树形dp_换根dp启蒙  难度·进阶 树上算法 acm 树上算法" data-note-id="53d40c3a">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-05-28">整理于 2024-05-28</time></div>
+  <h3 class="note-title"><a href="/posts/53d40c3a.html">树的中心——树形dp_换根dp启蒙</a></h3>
+  <p class="note-excerpt">题解：https://www.cnblogs.com/dx123/p/17302104.html 评测：https://www.acwing.com/problem/content/1075/ 暴力做法是以每个点为根，求出从根向下走的最远距…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树链剖分——最近公共祖先（lca）  难度·进阶 树上算法 acm 树上算法" data-note-id="3a719b">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-05-25">整理于 2024-05-25</time></div>
+  <h3 class="note-title"><a href="/posts/3a719b.html">树链剖分——最近公共祖先（LCA）</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树形dp刷题  难度·进阶 树上算法 acm 树上算法" data-note-id="1e240034">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-05-22">整理于 2024-05-22</time></div>
+  <h3 class="note-title"><a href="/posts/1e240034.html">树形dp刷题</a></h3>
+  <p class="note-excerpt">由于每个点都只会被他子树以内的点染色，我们每次维护它的子树除了它能染色的最大高度。如果为0，说明之前的贪心策略无法满足，需要多花费一次染色次数， 考虑选择能贡献最大的点，这个值也需要一直维护更新，具体来说就是u这个点k值和max(v的k值)…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="字符串border系列学习笔记  难度·进阶 字符串 acm 字符串" data-note-id="aff110d8">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-05-20">整理于 2024-05-20</time></div>
+  <h3 class="note-title"><a href="/posts/aff110d8.html">字符串border系列学习笔记</a></h3>
+  <p class="note-excerpt">理解：周期用循环覆盖理解，就是长度P的周期拼接若干次以后，S一定作为这其中的子串出现。对于循环节来说，循环节拼接若干次以后，恰好能够得到S。 性质： Sol:考虑将s反转，插入分隔符评接到s后面，我们只需要在反转串范围内求解最长border…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 944 (div. 4)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="a8fa2257">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-05-18">整理于 2024-05-18</time></div>
+  <h3 class="note-title"><a href="/posts/a8fa2257.html">Codeforces Round 944 (Div. 4)</a></h3>
+  <p class="note-excerpt">需要一些trick的一场 网格点是具有整数坐标的点。从 到点 的欧氏距离为 。 请注意 二进制字符串是由字符 和 组成的字符串。排序后的二进制字符串是指所有字符 都位于所有字符 之前的二进制字符串。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="子序列自动机  难度·进阶 字符串 acm 字符串" data-note-id="df3bb3f1">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-05-17">整理于 2024-05-17</time></div>
+  <h3 class="note-title"><a href="/posts/df3bb3f1.html">子序列自动机</a></h3>
+  <p class="note-excerpt">判断s是不是t的子序列 t最少由多少个个s的子序列拼接而成 本质不同子序列个数</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最小表示法学习笔记  难度·进阶 字符串 acm 字符串" data-note-id="2d46b897">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-05-14">整理于 2024-05-14</time></div>
+  <h3 class="note-title"><a href="/posts/2d46b897.html">最小表示法学习笔记</a></h3>
+  <p class="note-excerpt">有一个长度为 的字符串 s，如果我们不断把它开头的字符移到结尾，可以得到 n个字符串，这些字符串是循环同构的，其中字典序最小的就是 s的最小表示。 给一个数组，要求其循环同构串的字典序最小的.我们只需要改成vector就可以了。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="kmp  难度·进阶 字符串 acm 字符串" data-note-id="ad32db8f">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-05-12">整理于 2024-05-12</time></div>
+  <h3 class="note-title"><a href="/posts/ad32db8f.html">KMP</a></h3>
+  <p class="note-excerpt">给出两个字符串 和 ，若 的区间 子串与 完全相同，则称 在 中出现了，其出现位置为 。 现在请你求出 在 中所有出现的位置。 定义一个字符串 的 border 为 的一个非 本身的子串 ，满足 既是 的前缀，又是 的后缀。 对于 ，你还需…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="log_trick  难度·提高 基础算法 acm 基础算法" data-note-id="f88e4243">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-05-12">整理于 2024-05-12</time></div>
+  <h3 class="note-title"><a href="/posts/f88e4243.html">log_trick</a></h3>
+  <p class="note-excerpt">思路： 我们都知道gcd(a,b)=gcd(a,b-a) 对于多个数组而言，gcd(a,b,c,d)=gcd(a,b-a,c-b,d-c) 所以gcd(a+x,b+x,c+x,d+x)=gcd(a+x,b-a,c-b,d-c) 这就是gcd…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">19 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="xiaosaitmp  难度·提高 树上算法 acm 树上算法" data-note-id="2b0f3b8d">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2024-05-12">整理于 2024-05-12</time></div>
+  <h3 class="note-title"><a href="/posts/2b0f3b8d.html">xiaosaitmp</a></h3>
+  <p class="note-excerpt">给你一个个节点的树，求一个的排列 ，使得最大。 求这样的排列的个数。答案对取模。 有一个n个节点的树（编号1~n）。树上的每一个边都是正值。 我们定义两点之间的距离为这两点最短路径边的权值之和。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">18 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="断更说明  训练记录 acm 训练记录" data-note-id="da02ab26">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2024-05-12">整理于 2024-05-12</time></div>
+  <h3 class="note-title"><a href="/posts/da02ab26.html">断更说明</a></h3>
+  <p class="note-excerpt">由于准备校赛，时间比较不够用，自己写的总结和题解，就没发，现在补一下。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="贪心  难度·提高 基础算法 acm 基础算法" data-note-id="34811d5f">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-05-12">整理于 2024-05-12</time></div>
+  <h3 class="note-title"><a href="/posts/34811d5f.html">贪心</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="z函数与扩展kmp算法详解 - 以cf126b为例  难度·进阶 字符串 z函数 kmp acm 字符串" data-note-id="dc9ce3fc">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2024-05-09">整理于 2024-05-09</time></div>
+  <h3 class="note-title"><a href="/posts/dc9ce3fc.html">Z函数与扩展KMP算法详解 - 以CF126B为例</a></h3>
+  <p class="note-excerpt">算法作用：(考虑1base)求文本串 T 的每一个后缀与模式串 M 的最长公共前缀长度。核心数组z[i]就表示 模板： 1.传的是0base串，函数内部会处理。 2.其次一般来说前面是模式串，间隔一个$分隔符后是文本串。这样就是可以知道文本…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a><a href="/tags/Z%E5%87%BD%E6%95%B0/">Z函数</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二进制拆位  难度·提高 基础算法 acm 基础算法" data-note-id="3bbf550e">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-05-09">整理于 2024-05-09</time></div>
+  <h3 class="note-title"><a href="/posts/3bbf550e.html">二进制拆位</a></h3>
+  <p class="note-excerpt">小美定义一个数组的权值为：数组中任选两个数的异或之和。例如，数组[2,1,3]的权值为：(2 xor 1)+(2 xor 3)+(1 xor 3)=3+1+2=6。 小美拿到了一个数组，她想知道该数组的所有连续子数组的权值和是多少？答案对取…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">26 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="曼哈顿距离与切比雪夫距离  数学 难度·进阶 acm 数学" data-note-id="b4c59b70">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-05-06">整理于 2024-05-06</time></div>
+  <h3 class="note-title"><a href="/posts/b4c59b70.html">曼哈顿距离与切比雪夫距离</a></h3>
+  <p class="note-excerpt">距离 - OI Wiki (oi-wiki.org)已经说的比较清晰，提取要点和结论便于复习使用。 曼哈顿距离： 切比雪夫距离： 切比雪夫距离在计算的时候需要取max，往往不是很好优化，对于一个点，计算其他点到该的距离的复杂度为O(n)</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">20 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="atcoder beginner contest 352  比赛题解 acm 比赛题解" data-note-id="c823ce06">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-05-05">整理于 2024-05-05</time></div>
+  <h3 class="note-title"><a href="/posts/c823ce06.html">AtCoder Beginner Contest 352</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="矩阵乘法+快速幂  数学 难度·进阶 acm 数学" data-note-id="f4d30541">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-05-04">整理于 2024-05-04</time></div>
+  <h3 class="note-title"><a href="/posts/f4d30541.html">矩阵乘法+快速幂</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="矩阵快速幂  数学 难度·进阶 acm 数学" data-note-id="7f45ba65">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-05-01">整理于 2024-05-01</time></div>
+  <h3 class="note-title"><a href="/posts/7f45ba65.html">矩阵快速幂</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="快速乘  数学 难度·进阶 acm 数学" data-note-id="dc64ee44">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-04-28">整理于 2024-04-28</time></div>
+  <h3 class="note-title"><a href="/posts/dc64ee44.html">快速乘</a></h3>
+  <p class="note-excerpt">输出一个整数，表示的值。 1≤a,b,p≤1018</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="kummer定理  难度·提高 数学 acm 数学" data-note-id="5dcc6de2">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-04-25">整理于 2024-04-25</time></div>
+  <h3 class="note-title"><a href="/posts/5dcc6de2.html">Kummer定理</a></h3>
+  <p class="note-excerpt">设 表示 n 的质因数分解中质数 p 的幂次，则：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 940 (div. 2) and codecraft-23  难度·提高 比赛题解 acm 比赛题解" data-note-id="68444399">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-04-23">整理于 2024-04-23</time></div>
+  <h3 class="note-title"><a href="/posts/68444399.html">Codeforces Round 940 (Div. 2) and CodeCraft-23</a></h3>
+  <p class="note-excerpt">前四题难度适中，总体还算不错，我想想都能做。E题考察威尔逊和质数筛前缀和算贡献。F题是数据结构，据说很版，还没补。 .含义是如果落子在第n行的对角线则问题划归到n-1规模，如果落子在第n行非对角线，则电脑对应位置落黑车，会减少两行两列，问题…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="容斥原理简单题——需要动手画图才好想清楚  数学 难度·进阶 acm 数学" data-note-id="45526744">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-04-23">整理于 2024-04-23</time></div>
+  <h3 class="note-title"><a href="/posts/45526744.html">容斥原理简单题——需要动手画图才好想清楚</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="数论分块  数学 难度·进阶 acm 数学" data-note-id="4a670895">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-04-20">整理于 2024-04-20</time></div>
+  <h3 class="note-title"><a href="/posts/4a670895.html">数论分块</a></h3>
+  <p class="note-excerpt">给出正整数 和 ，请计算</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="线性基  难度·提高 数学 acm 数学" data-note-id="fa56ba17">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2024-04-12">整理于 2024-04-12</time></div>
+  <h3 class="note-title"><a href="/posts/fa56ba17.html">线性基</a></h3>
+  <p class="note-excerpt">解决异或问题除了字典树，剩下很常用的就是线性基。理解线性基的作用就是极大线性无关向量组，只不过在线代中我们一般讨论的是线性加减运算，而在竞赛中往往是异或运算。 设集合 S中最大的数在二进制意义下有 L位，我们使用一个 大小为Ld的a数组 来…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 859 (div. 4)  比赛题解 难度·基础 acm 比赛题解" data-note-id="72f3a48">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-04-04">整理于 2024-04-04</time></div>
+  <h3 class="note-title"><a href="/posts/72f3a48.html">Codeforces Round 859 (Div. 4)</a></h3>
+  <p class="note-excerpt">评价：比较简单的一集，简单考察思维和最基础算法 数列 最开始只有一个数 ，你可以进行若干次操作，每次操作你可以选取最新数组中 个数（ 无限制，小于等于 的大小即可），将这 个数的和放入 的任意一个位置。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 937 (div. 4)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="6af68cd7">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-04-04">整理于 2024-04-04</time></div>
+  <h3 class="note-title"><a href="/posts/6af68cd7.html">Codeforces Round 937 (Div. 4)</a></h3>
+  <p class="note-excerpt">我只想到了dfs暴搜，到边界了就剪枝return 正解是跑完全背包，可达性统计 对于无解情况的判断，利用出度和边的数量关系构造等式，不符合这个的直接无解 对于贪心的代码实现，非常的trick,利用bfs每次先把点的对应高度加进去，至于是哪种…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 918 (div. 4)  难度·提高 比赛题解 acm 比赛题解" data-note-id="c3916e9b">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-04-02">整理于 2024-04-02</time></div>
+  <h3 class="note-title"><a href="/posts/c3916e9b.html">Codeforces Round 918 (Div. 4)</a></h3>
+  <p class="note-excerpt">在我正着做的时候，由于在访问后面元素的时候没有判边界，导致数组越界，出现奇怪字符在最后答案中。 限制条件变成 交换位置， 把所有位置的 {奇偶前缀和之差,位置} 存入set 枚举L，在set里面二分找合法的R即可</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="bitset专题  难度·提高 基础算法 acm 基础算法" data-note-id="e4c46669">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-03-30">整理于 2024-03-30</time></div>
+  <h3 class="note-title"><a href="/posts/e4c46669.html">bitset专题</a></h3>
+  <p class="note-excerpt">常用位运算函数 因此只需要维护奇偶性，所以我们考虑背包运算中异或，但是现在值域总和2e6,1000个数，显然过不去 考虑bitset优化背包，可达性01用的。由于本题只需要看%2的情况，所以同理也可以使用。时间复杂度：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">16 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="bitset应用  难度·提高 基础算法 acm 基础算法" data-note-id="6dd452c6">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-03-30">整理于 2024-03-30</time></div>
+  <h3 class="note-title"><a href="/posts/6dd452c6.html">bitset应用</a></h3>
+  <p class="note-excerpt">常用位运算函数 因此只需要维护奇偶性，所以我们考虑背包运算中异或，但是现在值域总和2e6,1000个数，显然过不去 考虑bitset优化背包，可达性01用的。由于本题只需要看%2的情况，所以同理也可以使用。时间复杂度：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">16 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛round38  难度·提高 比赛题解 acm 比赛题解" data-note-id="85e1eefd">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-03-30">整理于 2024-03-30</time></div>
+  <h3 class="note-title"><a href="/posts/85e1eefd.html">牛客周赛ROUND38</a></h3>
+  <p class="note-excerpt">链接：https://ac.nowcoder.com/acm/contest/78292/E 来源：牛客网 小苯非常喜欢等比数列。有一天他得到了一个长为 的数组 ，他想从里面选一些数字使得被选中的数字构成一个等比数列，请问他最多可以选择多少…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="acwing148周赛  难度·提高 比赛题解 acm 比赛题解" data-note-id="47a0ff1d">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-03-26">整理于 2024-03-26</time></div>
+  <h3 class="note-title"><a href="/posts/47a0ff1d.html">acwing148周赛</a></h3>
+  <p class="note-excerpt">赛时困得睡着了 定理： 性质： 若上一次树的直径是 ，现在要在 下增加两个子节点 ，若直径变大，则新直径的一个端点必然是 或 。 等价，下面仅考虑 。 时间复杂度：，其中 为询问次数， 为最大节点数。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">13 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 294 (div. 2)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="44a66cd8">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-03-21">整理于 2024-03-21</time></div>
+  <h3 class="note-title"><a href="/posts/44a66cd8.html">Codeforces Round 294 (Div. 2)</a></h3>
+  <p class="note-excerpt">f权值的定义是对于一个子串，去除首字母和尾字母的权值和。 E；详情见lca专题</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 790 (div. 4)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="83b41c34">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-03-19">整理于 2024-03-19</time></div>
+  <h3 class="note-title"><a href="/posts/83b41c34.html">Codeforces Round 790 (Div. 4)</a></h3>
+  <p class="note-excerpt">D:题意：给定一个国际象棋棋盘，每个点都有权值，求在哪放置象，能使得象能攻击到的位置和最大。 给出jls的dp写法。复杂度较小，学习一下</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="wqs二分  动态规划 acm 动态规划" data-note-id="e73487b5">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-03-15">整理于 2024-03-15</time></div>
+  <h3 class="note-title"><a href="/posts/e73487b5.html">wqs二分</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛round35  难度·进阶 比赛题解 acm 比赛题解" data-note-id="6aff6830">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-03-04">整理于 2024-03-04</time></div>
+  <h3 class="note-title"><a href="/posts/6aff6830.html">牛客周赛round35</a></h3>
+  <p class="note-excerpt">赛时由于思考问题不清晰，感觉仔细思考一会就不行了，侥幸过了最短路的构造题，写的时候也是不顺利，构造也确实没怎么练过。 此外特殊的是本题是无向图且所有边权为1，边权为1应该联想bfs，然后想到bfs根据到出发点的距离将图分为层，所以我们可以构…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="倍增思想专题  难度·提高 基础算法 acm 基础算法" data-note-id="fceef695">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-02-26">整理于 2024-02-26</time></div>
+  <h3 class="note-title"><a href="/posts/fceef695.html">倍增思想专题</a></h3>
+  <p class="note-excerpt">费马点的含义是：到三个点的距离之和最小 校赛亚轴（板子复习 https://www.luogu.com.cn/problem/CF1516D给你一个 个数的序列 ，和 次询问，每次询问一段区间 ，问至少要把这个区间分为几个子区间，才能使得每…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">23 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="2024牛客寒假算法基础集训营6  难度·进阶 比赛题解 acm 比赛题解" data-note-id="db08c90f">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-02-24">整理于 2024-02-24</time></div>
+  <h3 class="note-title"><a href="/posts/db08c90f.html">2024牛客寒假算法基础集训营6</a></h3>
+  <p class="note-excerpt">经过代数变形问题等价求:a的连续子段和b的连续子段和. 考虑到有负数存在，我们四个dp数组分别记录a的最小子段和a的最大子段,b同理。 答案就是最值最值（4种可能） 每个点的点权为1或2，给出任意一种构造方案。 解法：分析可知两种情况下无法…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="倍增专题  难度·提高 基础算法 acm 基础算法" data-note-id="2e8656b4">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-02-23">整理于 2024-02-23</time></div>
+  <h3 class="note-title"><a href="/posts/2e8656b4.html">倍增专题</a></h3>
+  <p class="note-excerpt">费马点的含义是：到三个点的距离之和最小 校赛亚轴（板子复习 https://www.luogu.com.cn/problem/CF1516D给你一个 个数的序列 ，和 次询问，每次询问一段区间 ，问至少要把这个区间分为几个子区间，才能使得每…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">23 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="分治  难度·提高 基础算法 acm 基础算法" data-note-id="99c0330a">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2024-02-18">整理于 2024-02-18</time></div>
+  <h3 class="note-title"><a href="/posts/99c0330a.html">分治</a></h3>
+  <p class="note-excerpt">2，先审核一遍代码，出现了没有调用函数，只打个括号的情况，没有报错，需要注意 Codeforces Round 656 (Div. 3) D 定义：字符串 为一个（c 为一个字符）时，必须满足：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 923 (div. 3)  难度·进阶 图论 acm 图论" data-note-id="edd265aa">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2024-02-08">整理于 2024-02-08</time></div>
+  <h3 class="note-title"><a href="/posts/edd265aa.html">Codeforces Round 923 (Div. 3)</a></h3>
+  <p class="note-excerpt">F：给定一张一般图，不保证连通，定义一个简单环的权值是环中最小边的权值，求图中最小环的权值和具体由哪些点组成。 Jiangly 在建图的时候，直接记录环上两个端点，但成环的边不建出来。在我的实现中还需要不断退环不合法的点，可以将递归函数的返…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="01trie专题  数据结构 难度·提高 acm 数据结构" data-note-id="778408ed">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-02-06">整理于 2024-02-06</time></div>
+  <h3 class="note-title"><a href="/posts/778408ed.html">01trie专题</a></h3>
+  <p class="note-excerpt">对于所有符合条件的 ,求 的最大值。 ，把 加入 。 ，将 从 中删除，保证在删除前 已经在 中。 ，询问 中有多少个数按位异或上 的结果小于 。 Tokitsukaze 有一个长度为 的序列 和一个整数 。 https://ac.nowc…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="01trie特训2  数据结构 难度·提高 acm 数据结构" data-note-id="a2310147">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-02-06">整理于 2024-02-06</time></div>
+  <h3 class="note-title"><a href="/posts/a2310147.html">01trie特训2</a></h3>
+  <p class="note-excerpt">对于所有符合条件的 ,求 的最大值。 ，把 加入 。 ，将 从 中删除，保证在删除前 已经在 中。 ，询问 中有多少个数按位异或上 的结果小于 。 Tokitsukaze 有一个长度为 的序列 和一个整数 。 https://ac.nowc…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛 round 29  难度·进阶 比赛题解 acm 比赛题解" data-note-id="81d72b45">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-01-30">整理于 2024-01-30</time></div>
+  <h3 class="note-title"><a href="/posts/81d72b45.html">牛客周赛 Round 29</a></h3>
+  <p class="note-excerpt">小红拿到了一个字符串，其中一定包含连续子串&#34;xiao&#34;，和连续子串&#34;hong&#34;。 请你将字符串重排，使得该字符串包含&#34;xiaohong&#34;的连续子串。 正解：对长度为奇数和偶数分别处理，核心思想， 当处理左边的数的时候，中位数是固定的。 当处…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="笛卡尔树  数据结构 难度·提高 acm 数据结构" data-note-id="3cbbbc13">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-30">整理于 2024-01-30</time></div>
+  <h3 class="note-title"><a href="/posts/3cbbbc13.html">笛卡尔树</a></h3>
+  <p class="note-excerpt">给定一个 的排列 ，构建其笛卡尔树。 即构建一棵二叉树，满足： 设 分别表示节点 的左右儿子的编号（若不存在则为 ）。 一行两个整数，分别表示 和 。 这是一种数据结构，可以把一堆形如 (xi,yi) 的点对放到二叉树上，使得：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客小白月赛86  难度·进阶 比赛题解 acm 比赛题解" data-note-id="9be380b5">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2024-01-29">整理于 2024-01-29</time></div>
+  <h3 class="note-title"><a href="/posts/9be380b5.html">牛客小白月赛86</a></h3>
+  <p class="note-excerpt">等价于两个集合 判断 中是否存在 中所不包含的元素。 时间复杂度： 做法1：提前对所有段编号，查询时直接左右边界编号相减，注意边界需要特别处理 做法2：标记第i段与第i+1段之间的分界点，然后求前缀和，本质上和做法1一样</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="可撤销并查集  数据结构 难度·提高 acm 数据结构" data-note-id="f3cf0596">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-27">整理于 2024-01-27</time></div>
+  <h3 class="note-title"><a href="/posts/f3cf0596.html">可撤销并查集</a></h3>
+  <p class="note-excerpt">给定n个结点，q次询问，每次询问分为三类： 1 x y：可以选择将x,y两个点连通，如果已经连通则不操作。 2 ：撤销上一次的操作（若全部撤销完了则不操作）。 3 x y：询问x*,*y是否连通，如果是则输出&#34;YES&#34;，反之输出&#34;NO&#34;，请…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="可持久化线段树（主席树）  数据结构 难度·提高 acm 数据结构" data-note-id="d1a237fb">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-25">整理于 2024-01-25</time></div>
+  <h3 class="note-title"><a href="/posts/d1a237fb.html">可持久化线段树（主席树）</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="可持久化字典树（trie）  数据结构 难度·提高 acm 数据结构" data-note-id="493cf1a5">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-22">整理于 2024-01-22</time></div>
+  <h3 class="note-title"><a href="/posts/493cf1a5.html">可持久化字典树（Trie）</a></h3>
+  <p class="note-excerpt">给定一个非负整数序列 ，初始长度为 。 有 个操作，有以下两种操作类型：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="离线+并查集  数据结构 难度·提高 acm 数据结构" data-note-id="e2382ff9">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-19">整理于 2024-01-19</time></div>
+  <h3 class="note-title"><a href="/posts/e2382ff9.html">离线+并查集</a></h3>
+  <p class="note-excerpt">多次询问两点间的瓶颈路，也就是u到v所有路径中边权的最小值最大。 Sol：考虑先将所有询问离线。考虑建立最大生成树的过程，设联通块s1和s2要被边权为w的边连通。对于存在点u在s1,v在s2的询问的答案就是w。为了保证时间复杂度我们考虑启发…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="字典树专题  数据结构 难度·提高 acm 数据结构" data-note-id="5f205474">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2024-01-17">整理于 2024-01-17</time></div>
+  <h3 class="note-title"><a href="/posts/5f205474.html">字典树专题</a></h3>
+  <p class="note-excerpt">Solution：利用异或的可逆性，先算区间异或前缀和，问题转化回上题，注意处理边界，对于只有一个数的情况，直接赋初值解决 是一个序列中没有出现过的最小非负整数。 给出你一个长度为 的非负整数序列以及 个询问，每次询问先给你一个整数 ，然后…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">14 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="概率dp  难度·提高 动态规划 acm 动态规划" data-note-id="7502a855">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-01-14">整理于 2024-01-14</time></div>
+  <h3 class="note-title"><a href="/posts/7502a855.html">概率dp</a></h3>
+  <p class="note-excerpt">纯数学题 对随机的数字大小分类讨论，计算概率的时候利用高中几何概型的线性规划手法进行计算。 状态：表示袋中有i只白鼠j只黑鼠时，A获胜的概率 起点： 终点： 转移： 1.先手拿到白鼠： 2.先手黑鼠，后手白鼠： 这种情况不用处理 3.先手黑…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">18 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="枚举子集+预处理优化dp+贪心视角转化成可做dp  难度·提高 动态规划 acm 动态规划" data-note-id="bf104000">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-01-11">整理于 2024-01-11</time></div>
+  <h3 class="note-title"><a href="/posts/bf104000.html">枚举子集+预处理优化dp+贪心视角转化成可做dp</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="ccf认证202109-4——之状态压缩dp加期望（记忆化搜索  难度·提高 动态规划 acm 动态规划" data-note-id="2de6437e">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-01-09">整理于 2024-01-09</time></div>
+  <h3 class="note-title"><a href="/posts/2de6437e.html">CCF认证202109-4——之状态压缩dp加期望（记忆化搜索</a></h3>
+  <p class="note-excerpt">https://www.acwing.com/problem/content/description/4012/ Acwing long double卡常，注意cin读小数。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="dp优化  难度·提高 动态规划 acm 动态规划" data-note-id="dc8e27b4">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-01-06">整理于 2024-01-06</time></div>
+  <h3 class="note-title"><a href="/posts/dc8e27b4.html">dp优化</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="sosdp  难度·提高 动态规划 acm 动态规划" data-note-id="4588451b">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2024-01-03">整理于 2024-01-03</time></div>
+  <h3 class="note-title"><a href="/posts/4588451b.html">SOSdp</a></h3>
+  <p class="note-excerpt">其实这类算法更多的是解决子集和 （sum of subset） 问题，因此也叫 SOS DP。 也就是对于i从1-n我们希望求出 一个平凡的做法是直接枚举子集： 引入高维前缀和可以优化到</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">18 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二分图最大匹配——网络流  难度·提高 图论 acm 图论" data-note-id="b759e094">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-12-31">整理于 2023-12-31</time></div>
+  <h3 class="note-title"><a href="/posts/b759e094.html">二分图最大匹配——网络流</a></h3>
+  <p class="note-excerpt">二分图最大匹配可以转换成网络流模型。 将源点连上左边所有点，右边所有点连上汇点，容量皆为1。原来的每条边从左往右连边，容量也皆为1，最大流即最大匹配。 如果使用 Dinic 算法 求该网络的最大流，可在O(sqrt(n) * m)求出。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二分图最大权完美匹配  难度·提高 图论 acm 图论" data-note-id="c4b70c65">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-12-29">整理于 2023-12-29</time></div>
+  <h3 class="note-title"><a href="/posts/c4b70c65.html">二分图最大权完美匹配</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="三元环计数  难度·提高 图论 acm 图论" data-note-id="b54d6990">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-12-26">整理于 2023-12-26</time></div>
+  <h3 class="note-title"><a href="/posts/b54d6990.html">三元环计数</a></h3>
+  <p class="note-excerpt">无向图三元数计数：G - Triangle 给一个邻接矩阵表示无向边关系，求有多少个三元环？ 个人总结：1，根据出度数和点的编号构建新图，原图中的三元环变成新图中一个三元闭合子图。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="网络流 最大流 dinic 算法  难度·提高 图论 acm 图论" data-note-id="58d50340">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-12-23">整理于 2023-12-23</time></div>
+  <h3 class="note-title"><a href="/posts/58d50340.html">网络流 最大流 Dinic 算法</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="最小费用组最大流——ek算法  难度·提高 图论 acm 图论" data-note-id="20afda2b">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-12-21">整理于 2023-12-21</time></div>
+  <h3 class="note-title"><a href="/posts/20afda2b.html">最小费用组最大流——EK算法</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="从启发式合并到dsu on tree  难度·提高 树上算法 acm 树上算法" data-note-id="2926421d">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-18">整理于 2023-12-18</time></div>
+  <h3 class="note-title"><a href="/posts/2926421d.html">从启发式合并到Dsu on Tree</a></h3>
+  <p class="note-excerpt">个布丁摆成一行，进行 次操作。每次将某个颜色的布丁全部变成另一种颜色的，然后再询问当前一共有多少段颜色。 例如，颜色分别为 的四个布丁一共有 段颜色. 第一行是两个整数，分别表示布丁个数 和操作次数 。 第二行有 个整数，第 个整数表示第…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">26 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="动态开点并查集+树上差分  难度·提高 树上算法 acm 树上算法" data-note-id="64f2ca34">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-15">整理于 2023-12-15</time></div>
+  <h3 class="note-title"><a href="/posts/64f2ca34.html">动态开点并查集+树上差分</a></h3>
+  <p class="note-excerpt">形成一棵树，每次我们将信息传递到新点，也是两个合并点的lca，这使得最后求答案的直接求一边树上前缀和，不同子树不受影响</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="克鲁斯卡尔重构树  难度·提高 树上算法 acm 树上算法" data-note-id="1877ddc4">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-13">整理于 2023-12-13</time></div>
+  <h3 class="note-title"><a href="/posts/1877ddc4.html">克鲁斯卡尔重构树</a></h3>
+  <p class="note-excerpt">第一次见到是在zzu的校赛中，印象深刻。 给定一棵树，求树上任意两点间最短路径中的最大边权的和。 如果了解克鲁斯卡尔重构树，这就是一道板子题。 树上有黑白点，可以将一个黑点改成白点，求修改后最大白色连通块。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树分治 点分治  难度·提高 树上算法 acm 树上算法" data-note-id="fdbd89dd">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-10">整理于 2023-12-10</time></div>
+  <h3 class="note-title"><a href="/posts/fdbd89dd.html">树分治 点分治</a></h3>
+  <p class="note-excerpt">给定一棵有 个点的树，询问树上距离为 的点对是否存在。 第一行两个数 ,n个点。 第 到第 行，每行三个整数 ，代表树上存在一条连接 和 边权为 的路径。 接下来 行，每行一个整数 ，代表一次询问。 对于每次询问输出一行一个字符串代表答案，…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 888 (div. 3) 补四个月前的一场题（早晚要还的  比赛题解 acm 比赛题解" data-note-id="401126da">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-12-09">整理于 2023-12-09</time></div>
+  <h3 class="note-title"><a href="/posts/401126da.html">Codeforces Round 888 (Div. 3) 补四个月前的一场题（早晚要还的</a></h3>
+  <p class="note-excerpt">https://zhuanlan.zhihu.com/p/646586178 待补</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树哈希  难度·提高 树上算法 acm 树上算法" data-note-id="d32ec61e">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-07">整理于 2023-12-07</time></div>
+  <h3 class="note-title"><a href="/posts/d32ec61e.html">树哈希</a></h3>
+  <p class="note-excerpt">树哈希 考虑这样一种哈希方式。对于一棵以 𝑎为根的子树，假设儿子是，定义子树的哈希 。其中 是 对应子树的哈希， 为一个待定函数。 可以证明：如果 为随机函数，这样的哈希在自然溢出下的期望冲突数不超过 。只需考虑最深的一对冲突点即可。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树链剖分  难度·提高 树上算法 acm 树上算法" data-note-id="7e454910">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-12-04">整理于 2023-12-04</time></div>
+  <h3 class="note-title"><a href="/posts/7e454910.html">树链剖分</a></h3>
+  <p class="note-excerpt">已知一棵包含 个结点的树（连通且无环），每个节点上包含一个数值，需要支持以下操作： ，表示将树从 到 结点最短路径上所有节点的值都加上 。 ，表示求树从 到 结点最短路径上所有节点的值之和。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="第 132 场周赛——质数小结论，并查集配floyd  难度·进阶 比赛题解 acm 比赛题解" data-note-id="b614dbf4">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-12-03">整理于 2023-12-03</time></div>
+  <h3 class="note-title"><a href="/posts/b614dbf4.html">第 132 场周赛——质数小结论，并查集配Floyd</a></h3>
+  <p class="note-excerpt">1.利用题目告诉的结论：1e9范围质数之差小于300 2.一个数不被2-a的任何数整除 等价于他的最小质因子需要大于a 部分细节处理：我的思路是类别用并查集维护，开了一个哈希表去存每个类别对应的根节点是最终floyd的第几个点，in fac…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">10 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="acwing第 131 场周赛 之找最值过程中维护某个性质的方案  难度·基础 基础算法 acm 基础算法" data-note-id="31013d11">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2023-11-30">整理于 2023-11-30</time></div>
+  <h3 class="note-title"><a href="/posts/31013d11.html">Acwing第 131 场周赛 之找最值过程中维护某个性质的方案</a></h3>
+  <p class="note-excerpt">https://www.acwing.com/problem/content/5367/ 题目如果只需要输出最大值，我都没有问题。每次需要输出方案的时候,我似乎都需要先统计最大值，再重新扫描一遍找所有能够取得最大值的方案，然后在这些方案中找…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树上换根dp  难度·提高 树上算法 acm 树上算法" data-note-id="b2414559">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-11-29">整理于 2023-11-29</time></div>
+  <h3 class="note-title"><a href="/posts/b2414559.html">树上换根dp</a></h3>
+  <p class="note-excerpt">换根dp: 换根dp往往需要处理去掉一个子树这样的问题，我们可以使用前后缀和的方法来优化复杂度 题意：一个国家有n个城市，n-1条道路，保证是一棵树，起初所有道路都是破旧的。对于每个点x，求以x为首都的时候修建道路使得成为完美国家的修建方案…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeton round 7 (div. 1 + div. 2, rated, prizes!)  比赛题解 难度·基础 acm 比赛题解" data-note-id="823ca4e1">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-11-28">整理于 2023-11-28</time></div>
+  <h3 class="note-title"><a href="/posts/823ca4e1.html">CodeTON Round 7 (Div. 1 + Div. 2, Rated, Prizes!)</a></h3>
+  <p class="note-excerpt">题意：给一个A，B构成的字符串，可以将“AB”翻转成&#34;BA&#34;,问最多可以进行多少次翻转？ 实际上在手动模拟以后发现，由于题目限制了每个位置只能翻转一次，所以情况简单了不少。 只要还没过最后一个B，那么最后一个B之前的所有A就会被反转。真正无…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树上启发式合并  难度·提高 树上算法 acm 树上算法" data-note-id="3a024d41">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-11-26">整理于 2023-11-26</time></div>
+  <h3 class="note-title"><a href="/posts/3a024d41.html">树上启发式合并</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">4 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="dfs序专题  难度·提高 树上算法 acm 树上算法" data-note-id="abe64aee">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-11-24">整理于 2023-11-24</time></div>
+  <h3 class="note-title"><a href="/posts/abe64aee.html">DFS序专题</a></h3>
+  <p class="note-excerpt">其实是道数论题。 题意可以转化为将树分割为不超过 个连通块，每个连通块颜色不同。若将树分割为 个连通块，则需要删去 条边，故方案数为 。同时，要从 种颜色中选出 中颜色染色，而且是有顺序的，故方案数为 。 综上，总的方案数为： 可以线性求逆…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">37 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="后缀数组sa  难度·提高 字符串 acm 字符串" data-note-id="ffcfed1f">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-11-18">整理于 2023-11-18</time></div>
+  <h3 class="note-title"><a href="/posts/ffcfed1f.html">后缀数组SA</a></h3>
+  <p class="note-excerpt">简述：构建H数组完成对后缀排序。 思想在于calabashboy，实现细节和方法看dxsf。 注意细节：传入字符串0base，内部会修改成1base，传的是引用。值域都在1-n之间</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">12 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="马拉车学习笔记  难度·提高 字符串 acm 字符串" data-note-id="2e68fff1">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-11-16">整理于 2023-11-16</time></div>
+  <h3 class="note-title"><a href="/posts/2e68fff1.html">马拉车学习笔记</a></h3>
+  <p class="note-excerpt">回文串：S=R(S) 回文中心： 回文半径L：回文中心到回文串左右端点的距离，常用二元组来表示一个回文子串. 回文长度和回文半径的关系： P[i] 表示以 i 为回文中心的最大回文半径。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">10 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="ac自动机  难度·提高 字符串 acm 字符串" data-note-id="5c28c80e">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-11-13">整理于 2023-11-13</time></div>
+  <h3 class="note-title"><a href="/posts/5c28c80e.html">AC自动机</a></h3>
+  <p class="note-excerpt">ac自动机维护的是当前状态的最大后缀满足这个后缀是字典树的前缀 Sol：将文本串放在AC 自动机上运行，求出每个前缀匹配到AC 自动机的哪 个节点，将该节点的标记值+1。这里标记的是匹配串，下面标记的是模式串 每个字典串的出现次数等于失配树…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">33 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="border树  难度·提高 字符串 acm 字符串" data-note-id="e3b02275">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-11-10">整理于 2023-11-10</time></div>
+  <h3 class="note-title"><a href="/posts/e3b02275.html">Border树</a></h3>
+  <p class="note-excerpt">对于一个字符串S，n = |S|，它的Border 树（也叫next 树）共有n+1 个节点：0, 1, 2, . . . , n。 0 是这棵有向树的根。对于其他每个点1 ≤ i ≤ n，父节点为next[i]。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">9 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="trie三战含板子  难度·提高 字符串 acm 字符串" data-note-id="756ed5">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-11-07">整理于 2023-11-07</time></div>
+  <h3 class="note-title"><a href="/posts/756ed5.html">Trie三战含板子</a></h3>
+  <p class="note-excerpt">字典：一个字符串的集合称为字典。 字典串：在字典里的串称为字典串。 在处理字符串的时候，常会遇到这样的简单问题：给出一个字典，然后回答大量询问：输入一个字符串，判断它是否在字典中。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">20 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="基于凸函数  动态规划 acm 动态规划" data-note-id="3225bee5">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2023-11-06">整理于 2023-11-06</time></div>
+  <h3 class="note-title"><a href="/posts/3225bee5.html">基于凸函数</a></h3>
+  <p class="note-excerpt">基于凸函数Slope Trick - Gensokyo Algorithm Research Institute</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="高斯消元  难度·提高 数学 acm 数学" data-note-id="55f2dbb7">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-11-05">整理于 2023-11-05</time></div>
+  <h3 class="note-title"><a href="/posts/55f2dbb7.html">高斯消元</a></h3>
+  <p class="note-excerpt">解释：异或线性方程组就是常数项和各变量系数都是0/1，并且各变量取值也是0/1 解决n个方程m个方程问题的模板：处理了无穷多解 n行m列的高斯消元异或 有重大越界问题，现在已经更改。就是方程数比未知数多的时候，我们需要对于提前到达最后一行的…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">20 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="矩阵求逆  难度·提高 数学 acm 数学" data-note-id="73460288">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-11-02">整理于 2023-11-02</time></div>
+  <h3 class="note-title"><a href="/posts/73460288.html">矩阵求逆</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="ieee备战  训练记录 acm 训练记录" data-note-id="712f0cc1">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2023-10-29">整理于 2023-10-29</time></div>
+  <h3 class="note-title"><a href="/posts/712f0cc1.html">IEEE备战</a></h3>
+  <p class="note-excerpt">10.0以前提交链接：IEEE ENSIAS Student Branch (github.com) 11.0-17.0评测：https://csacademy.com/ieeextreme-practice/task/</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="辛普森积分  难度·提高 数学 acm 数学" data-note-id="48861cf4">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-10-28">整理于 2023-10-28</time></div>
+  <h3 class="note-title"><a href="/posts/48861cf4.html">辛普森积分</a></h3>
+  <p class="note-excerpt">时间复杂度： tips:要注意保证给的初始区间的积分是收敛的并且不要出现无定义点 保留至小数点后位。若积分发散，请输出。 Solution:首先把反常积分的发散部分特判，也就是a&lt;0.</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="gausstmp  难度·提高 数学 acm 数学" data-note-id="dd749cdf">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-10-25">整理于 2023-10-25</time></div>
+  <h3 class="note-title"><a href="/posts/dd749cdf.html">gausstmp</a></h3>
+  <p class="note-excerpt">当我们枚举到第 个变量，且前 个变量都不是自由元时，如果第 行中这个变量的系数均为 ，那么第 个变量是自由元。 上面的例子中， 即为自由元。可以发现，当 被确定之后，第三行的方程可以记为：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">5 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 895 (div. 3)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="5848dec6">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-10-01">整理于 2023-10-01</time></div>
+  <h3 class="note-title"><a href="/posts/5848dec6.html">Codeforces Round 895 (Div. 3)</a></h3>
+  <p class="note-excerpt">大致说一下我的思路： 这样思考时间花费太多，如果直接暴力枚举区间内的数，并且在线分解也是可以的。 给出jls的代码,就是对于区间内的每个数，直接枚举它能的最小质因子，然后直接拆分，其实也就是我最后对奇合数的处理思路，只不过我没想到可以统一处…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">19 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 898 (div. 4)  难度·进阶 比赛题解 acm 比赛题解" data-note-id="e2f7c3b1">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-09-30">整理于 2023-09-30</time></div>
+  <h3 class="note-title"><a href="/posts/e2f7c3b1.html">Codeforces Round 898 (Div. 4)</a></h3>
+  <p class="note-excerpt">由于题目补完才来写总结，导致前面的有的题目都需要重新再看一遍，只好当作复习了。 但考虑到趁热打铁，先看H. 以上为算法思路，下面考虑用什么去实现上面这个思路？ 首先dfs找到环，再bfs得到瓦到环上哪个点最近，确定u点后，再bfs找到a到u…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树上路径问题—树形dp  难度·专题 树上算法 acm 树上算法" data-note-id="b48701c5">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-09-28">整理于 2023-09-28</time></div>
+  <h3 class="note-title"><a href="/posts/b48701c5.html">树上路径问题—树形dp</a></h3>
+  <p class="note-excerpt">[「REMAKE系列」树形dp篇 - Roshin - 博客园 (cnblogs.com)](https://www.cnblogs.com/Roshin/p/remake_tree_dp.html#:~:text=树上路径1 link)</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">13 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客周赛 round 11  比赛题解 难度·基础 acm 比赛题解" data-note-id="a421f0b4">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-09-25">整理于 2023-09-25</time></div>
+  <h3 class="note-title"><a href="/posts/a421f0b4.html">牛客周赛 Round 11</a></h3>
+  <p class="note-excerpt">以下操作都是在起点确定的情况下进行，一旦起点迭代，我们需要重新维护c0，c1。 我们枚举1-i中能够被整除i的数j，对于每一个j我们都可以转移状态f[i][k]=(f[i][k]+f[j][k-1])，也就是从前j个数中选k-1个数，不断累…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="长链剖分  难度·专题 树上算法 acm 树上算法" data-note-id="478025c">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-09-23">整理于 2023-09-23</time></div>
+  <h3 class="note-title"><a href="/posts/478025c.html">长链剖分</a></h3>
+  <p class="note-excerpt">[P3899 湖南集训] 更为厉害 - 洛谷 | 计算机科学教育新生态 (luogu.com.cn) [P5904 POI2014] HOT-Hotels 加强版 - 洛谷 | 计算机科学教育新生态 (luogu.com.cn)</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">17 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="后缀自动机sam  字符串 难度·专题 acm 字符串" data-note-id="6f972cc2">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-09-20">整理于 2023-09-20</time></div>
+  <h3 class="note-title"><a href="/posts/6f972cc2.html">后缀自动机SAM</a></h3>
+  <p class="note-excerpt">板子： 给定一个只包含小写字母的字符串 。字符串的价值为出现次数乘上该子串长度，不考虑只出现一次的子串。 想想为什么不会提前遇到中止节点？只有后缀会有终止节点，而长度不超过n的后缀一定在原串上会有endpos，所以肯定能走下去</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">35 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="atcoder beginner contest 320  比赛题解 acm 比赛题解" data-note-id="696c39ed">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-09-17">整理于 2023-09-17</time></div>
+  <h3 class="note-title"><a href="/posts/696c39ed.html">AtCoder Beginner Contest 320</a></h3>
+  <p class="note-excerpt">AtCoder Beginner Contest 320</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="回文自动机pam  字符串 难度·专题 acm 字符串" data-note-id="e5a7c7ec">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-09-17">整理于 2023-09-17</time></div>
+  <h3 class="note-title"><a href="/posts/e5a7c7ec.html">回文自动机PAM</a></h3>
+  <p class="note-excerpt">在线数据结构「笔记」回文自动机 - Luckyblock - 博客园 (cnblogs.com) 每个状态仅代表唯一的本质不同的回文子串字符串 。s 的本质不同回文子串的数量至多只有 |s|个，则 PAM 的状态数个数是 O(n)级别的</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">25 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="ccpc2023秦皇岛  字符串 难度·专题 acm 字符串" data-note-id="d7d0f40c">
+  <div class="card-top"><span class="topic-label">字符串</span><time datetime="2023-09-15">整理于 2023-09-15</time></div>
+  <h3 class="note-title"><a href="/posts/d7d0f40c.html">CCPC2023秦皇岛</a></h3>
+  <p class="note-excerpt">一个关键的点是，考虑如果第一个字符和最后一个字符不一样，那一定要删一个，依次推理下去，我们可以得到应该保留最长回文前缀或最长回文后缀。 再考虑如果第一个字符和最后一个字符一样，那我们类双指针缩小删除区间，直到两边不一样。此时又回归到第一种情…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/">字符串</a></div><span class="read-time">8 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="行列式与矩阵树定理  数学 难度·专题 acm 数学" data-note-id="b76954ab">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-09-12">整理于 2023-09-12</time></div>
+  <h3 class="note-title"><a href="/posts/b76954ab.html">行列式与矩阵树定理</a></h3>
+  <p class="note-excerpt">行列式取模板子：对于模数非质数采用辗转相除 消元操作是的，辗转相除法是 的，因为辗转相除和消元每次必然使得数变小，势能只会减少，所以这个是均摊到 的，最终有复杂度 。 Matrix-Tree 矩阵树定理 - OI Wiki (oi-wiki…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="报告  c++与基础 acm c++与基础" data-note-id="3a22db16">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2023-09-09">整理于 2023-09-09</time></div>
+  <h3 class="note-title"><a href="/posts/3a22db16.html">报告</a></h3>
+  <p class="note-excerpt">编译命令</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="max-element的min-element的基本用法  c++与基础 acm c++与基础" data-note-id="55b56468">
+  <div class="card-top"><span class="topic-label">C++与基础</span><time datetime="2023-09-06">整理于 2023-09-06</time></div>
+  <h3 class="note-title"><a href="/posts/55b56468.html">max-element的min-element的基本用法</a></h3>
+  <p class="note-excerpt">转载自 https://blog.csdn.net/qq_37978559/article/details/109782755?ops_request_misc=%257B%2522request%255Fid%2522%253A%2522…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/C-%E4%B8%8E%E5%9F%BA%E7%A1%80/">C++与基础</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="二进制的妙用  基础算法 acm 基础算法" data-note-id="3ba2d0ef">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2023-09-04">整理于 2023-09-04</time></div>
+  <h3 class="note-title"><a href="/posts/3ba2d0ef.html">二进制的妙用</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="反悔贪心  基础算法 acm 基础算法" data-note-id="9af7656a">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2023-09-01">整理于 2023-09-01</time></div>
+  <h3 class="note-title"><a href="/posts/9af7656a.html">反悔贪心</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="启发式分治  基础算法 acm 基础算法" data-note-id="84aa39e5">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2023-08-29">整理于 2023-08-29</time></div>
+  <h3 class="note-title"><a href="/posts/84aa39e5.html">启发式分治</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="牛客练习赛114  难度·进阶 比赛题解 acm 比赛题解" data-note-id="133825f3">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-08-29">整理于 2023-08-29</time></div>
+  <h3 class="note-title"><a href="/posts/133825f3.html">牛客练习赛114</a></h3>
+  <p class="note-excerpt">B题是纯数学期望推导，用到错位相减，注意数学式子推导过程中一些常数不要丢掉，由于式子其中一部分非常复杂导致计算出来后忘掉最初式子。 c题待补 D题是贪心，需要找到最优策略。策略是倒着推并且遇到当前数出现次数比他的出现次数多时就停下。不停下会…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="cdq分治  基础算法 acm 基础算法" data-note-id="b55b4eb8">
+  <div class="card-top"><span class="topic-label">基础算法</span><time datetime="2023-08-27">整理于 2023-08-27</time></div>
+  <h3 class="note-title"><a href="/posts/b55b4eb8.html">cdq分治</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9F%BA%E7%A1%80%E7%AE%97%E6%B3%95/">基础算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="决策单调性优化dp  动态规划 acm 动态规划" data-note-id="67361f08">
+  <div class="card-top"><span class="topic-label">动态规划</span><time datetime="2023-08-19">整理于 2023-08-19</time></div>
+  <h3 class="note-title"><a href="/posts/67361f08.html">决策单调性优化dp</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/">动态规划</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 892 (div. 2)  数据结构 难度·进阶 acm 数据结构" data-note-id="a38ff4fe">
+  <div class="card-top"><span class="topic-label">数据结构</span><time datetime="2023-08-14">整理于 2023-08-14</time></div>
+  <h3 class="note-title"><a href="/posts/a38ff4fe.html">Codeforces Round 892 (Div. 2)</a></h3>
+  <p class="note-excerpt">c题jls的代码，拿过来仔细研究了一番，终于弄明白了。 https://codeforces.com/contest/1859/problem/C jls代码 卡常现状：</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></div><span class="read-time">11 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="20230723牛客round4d题：给出一个大数的所有约数，通过dfs用质因子反向构造约数  数学 难度·进阶 acm 数学" data-note-id="a4a5fc65">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-08-11">整理于 2023-08-11</time></div>
+  <h3 class="note-title"><a href="/posts/a4a5fc65.html">20230723牛客round4D题：给出一个大数的所有约数，通过dfs用质因子反向构造约数</a></h3>
+  <p class="note-excerpt">但上面这种解法显然无法解决多个数的相乘的所有约数，考虑推广问题并给出dfs解法 https://ac.nowcoder.com/acm/contest/view-submission?submissionId=62967953（别人用lam…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">6 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="2023牛客周赛 round 6  比赛题解 难度·基础 acm 比赛题解" data-note-id="3e350e36">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-08-11">整理于 2023-08-11</time></div>
+  <h3 class="note-title"><a href="/posts/3e350e36.html">2023牛客周赛 Round 6</a></h3>
+  <p class="note-excerpt">对于13的阶乘不超过int 整数范围需要作为常识熟知 思路分析： 从微观来看k-数组的要求需要满足a[i]=a[i+k],但如果只停留于此，会在最后计算最大值的时候无法求解或者还得重新思考这里面更深层次的规律，因为需要任意连续k长度的数组s…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="分层图  图论 acm 图论" data-note-id="c08b9b99">
+  <div class="card-top"><span class="topic-label">图论</span><time datetime="2023-08-10">整理于 2023-08-10</time></div>
+  <h3 class="note-title"><a href="/posts/c08b9b99.html">分层图</a></h3>
+  <p class="note-excerpt">[P4568 JLOI2011] 飞行路线 - 洛谷 | 计算机科学教育新生态 (luogu.com.cn)</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E5%9B%BE%E8%AE%BA/">图论</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 891 (div. 3) 总结  比赛题解 难度·基础 acm 比赛题解" data-note-id="b908d038">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-08-09">整理于 2023-08-09</time></div>
+  <h3 class="note-title"><a href="/posts/b908d038.html">Codeforces Round 891 (Div. 3) 总结</a></h3>
+  <p class="note-excerpt">pair的默认排序是是先对第一个关键字从小到大排序，如果第一关键字相同，在对第二关键字从小到大排序，都是升序。 但如果自定义cmp函数且函数内部只对first说明排序规则，则第二关键字会以内存空间顺序排列，这点很坑，所以不要犯懒要在cmp函…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="点分治  树上算法 acm 树上算法" data-note-id="34afe2f1">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-08-08">整理于 2023-08-08</time></div>
+  <h3 class="note-title"><a href="/posts/34afe2f1.html">点分治</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="树上连通块计数  树上算法 acm 树上算法" data-note-id="254db057">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-08-05">整理于 2023-08-05</time></div>
+  <h3 class="note-title"><a href="/posts/254db057.html">树上连通块计数</a></h3>
+  
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="dfs order  树上算法 acm 树上算法" data-note-id="ac1f1f56">
+  <div class="card-top"><span class="topic-label">树上算法</span><time datetime="2023-08-02">整理于 2023-08-02</time></div>
+  <h3 class="note-title"><a href="/posts/ac1f1f56.html">DFS order</a></h3>
+  <p class="note-excerpt">[P9872 EC Final 2021] DFS Order - 洛谷 | 计算机科学教育新生态 (luogu.com.cn) [P9669 ICPC2022 Jinan R] DFS Order 2 - 洛谷 | 计算机科学教育新生态…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%A0%91%E4%B8%8A%E7%AE%97%E6%B3%95/">树上算法</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="匹配计数  数学 acm 数学" data-note-id="6a9b25b9">
+  <div class="card-top"><span class="topic-label">数学</span><time datetime="2023-07-31">整理于 2023-07-31</time></div>
+  <h3 class="note-title"><a href="/posts/6a9b25b9.html">匹配计数</a></h3>
+  <p class="note-excerpt">匹配计数</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%95%B0%E5%AD%A6/">数学</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="codeforces round 886 (div. 4)20230722  难度·进阶 比赛题解 acm 比赛题解" data-note-id="22d7386e">
+  <div class="card-top"><span class="topic-label">比赛题解</span><time datetime="2023-07-22">整理于 2023-07-22</time></div>
+  <h3 class="note-title"><a href="/posts/22d7386e.html">Codeforces Round 886 (Div. 4)20230722</a></h3>
+  <p class="note-excerpt">2.D题:初看想复杂了，发现删除的题目数有单调性，就以为是二分。多看几个样例才发现是一个基于贪心但需要用排序加双指针实现的简单题 3.E题本质上是求解一个一元二次方程的整数解，由于数据量过大，如果普通二分longlong也不够，所以根据题目…</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%AF%94%E8%B5%9B%E9%A2%98%E8%A7%A3/">比赛题解</a></div><span class="read-time">2 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="比赛注意事项——喵亦或鱼  训练记录 acm 训练记录" data-note-id="d2ddb657">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2023-07-20">整理于 2023-07-20</time></div>
+  <h3 class="note-title"><a href="/posts/d2ddb657.html">比赛注意事项——喵亦或鱼</a></h3>
+  <p class="note-excerpt">1.先看多测关没关，需不需要开 2.本地不开无限栈 3.检查同步流开没开，endl替换!!! 4.MLE显示RE-&gt;检查define int long long是不是导致消耗过多空间</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="需要整理的模板  训练记录 acm 训练记录" data-note-id="ade3461">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2023-07-09">整理于 2023-07-09</time></div>
+  <h3 class="note-title"><a href="/posts/ade3461.html">需要整理的模板</a></h3>
+  <p class="note-excerpt">需要整理的模板 1.scc 2.edcc,vdcc 3.静态区间颜色数，区间mex。单点修改，区间修改 4.网络流？ 5.斜率优化，李超 ddp，括号序列（合法计数，k_th） 差分约束</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">1 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="csp认证模板  训练记录 acm 训练记录" data-note-id="88b51642">
+  <div class="card-top"><span class="topic-label">训练记录</span><time datetime="2023-07-04">整理于 2023-07-04</time></div>
+  <h3 class="note-title"><a href="/posts/88b51642.html">CSP认证模板</a></h3>
+  <p class="note-excerpt">CSP认证模板 切换中英文键修改，语法风格vs，主题vs，输入内容才能保存生效，关闭保存自动格式化，改格式化快捷键shift+alt+f 编译选项 stringstream的基本用法</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E8%AE%AD%E7%BB%83%E8%AE%B0%E5%BD%95/">训练记录</a></div><span class="read-time">8 分钟</span></div>
+</article>
+</div><button class="show-more soft-button" type="button" hidden>展开其余笔记</button>
+  </section>
+  <section class="note-group" data-section="沿途拾记">
+    <header class="group-header"><div><h2><span class="section-icon" aria-hidden="true">◷</span>沿途拾记<span class="group-count">3</span></h2><p>听播客、读文章，随手记下观点与启发。</p></div><a class="text-link" href="/notes/">进入栏目</a></header>
+    <div class="note-grid">
+<article class="note-card" data-search="ai 写代码比我快、数学比我好，我还有什么不可替代的价值？ 当 ai 写代码、推导和读论文都比我快，个人信用、资源组织、风险承担与共情认同为什么依然有价值？ ai 个人成长 思考 沿途拾记" data-note-id="48eccd42">
+  <div class="card-top"><span class="topic-label">沿途拾记</span><time datetime="2026-12-11">2026-12-11</time></div>
+  <h3 class="note-title"><a href="/posts/48eccd42.html">AI 写代码比我快、数学比我好，我还有什么不可替代的价值？</a></h3>
+  <p class="note-excerpt">当 AI 写代码、推导和读论文都比我快，个人信用、资源组织、风险承担与共情认同为什么依然有价值？</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/AI/">AI</a><a href="/tags/%E4%B8%AA%E4%BA%BA%E6%88%90%E9%95%BF/">个人成长</a></div><span class="read-time">7 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="海淀高校生存规则怪谈 原作者布野兔，首发于微信公众号「布野文化」。本文保留完整文字，省略原文图片。 文章收藏 大学 规则怪谈 海淀高校 五道口 校园宿舍 沿途拾记" data-note-id="eaf6777a">
+  <div class="card-top"><span class="topic-label">沿途拾记</span><time datetime="2026-11-04">2026-11-04</time></div>
+  <h3 class="note-title"><a href="/posts/eaf6777a.html">海淀高校生存规则怪谈</a></h3>
+  <p class="note-excerpt">原作者布野兔，首发于微信公众号「布野文化」。本文保留完整文字，省略原文图片。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%96%87%E7%AB%A0%E6%94%B6%E8%97%8F/">文章收藏</a><a href="/tags/%E5%A4%A7%E5%AD%A6/">大学</a></div><span class="read-time">3 分钟</span></div>
+</article>
+
+<article class="note-card" data-search="我们不要再聊ai绩点科研实习vibe-coding了 原作者 hazel，首发于微信公众号「在二十五小时」。本文按原文截图整理全文。 文章收藏 生活 沿途拾记" data-note-id="a27c5995">
+  <div class="card-top"><span class="topic-label">沿途拾记</span><time datetime="2026-11-03">2026-11-03</time></div>
+  <h3 class="note-title"><a href="/posts/a27c5995.html">我们不要再聊AI绩点科研实习vibe-coding了</a></h3>
+  <p class="note-excerpt">原作者 Hazel，首发于微信公众号「在二十五小时」。本文按原文截图整理全文。</p>
+  <div class="card-bottom"><div class="card-tags"><a href="/tags/%E6%96%87%E7%AB%A0%E6%94%B6%E8%97%8F/">文章收藏</a><a href="/tags/%E7%94%9F%E6%B4%BB/">生活</a></div><span class="read-time">2 分钟</span></div>
+</article>
+</div><button class="show-more soft-button" type="button" hidden>展开其余笔记</button>
+  </section>
+  <section class="note-group" data-section="我的杂谈">
+    <header class="group-header"><div><h2><span class="section-icon" aria-hidden="true">✎</span>我的杂谈<span class="group-count">0</span></h2><p>生活见闻、个人思考与随笔。</p></div><a class="text-link" href="/thoughts/">进入栏目</a></header>
+    <p class="empty-section">这个栏目的第一篇，留给下一次灵感。</p>
+  </section>
+  <p class="no-results" hidden>没有找到匹配的笔记。换一个关键词试试，或清空搜索。</p>
+</div>
+</main>
+  <footer class="site-footer"><div><a href="/">爱飞鱼的笔记</a><span>写下来，下次就能找到。</span></div><nav aria-label="页脚导航"><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/links/">友链</a><a href="https://github.com/my-mathmaster" target="_blank" rel="noopener">GitHub</a></nav></footer>
+  <button class="back-top icon-button" type="button" aria-label="回到顶部" hidden>↑</button>
+</body>
+</html>

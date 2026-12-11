@@ -6378,6 +6378,17 @@
     
     
     <entry>
+      <title>这页笔记走丢了</title>
+      <link href="//404.html"/>
+      <url>//404.html</url>
+      
+        <content type="html"><![CDATA[<p>可能是链接写错了，也可能是页面已经搬家。</p><p><a href="/">回到全部笔记</a>，试着搜一下标题或关键词。</p>]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>文章分类</title>
       <link href="/categories/index.html"/>
       <url>/categories/index.html</url>
