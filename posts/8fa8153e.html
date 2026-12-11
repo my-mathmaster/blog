@@ -42,11 +42,31 @@
   </header>
   <main id="main">
 <div class="reading-shell">
-  <aside class="reading-aside"><a class="back-collection" href="/llm/">返回大模型与实验</a><details class="toc-panel" open><summary>文章目录</summary><nav class="article-toc" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A9%B1%E5%8A%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%9A%E5%90%8C%E4%B8%80%E4%B8%AA%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%BA%E4%BD%95%E4%BA%A7%E7%94%9F%E4%B8%A4%E7%A7%8D%E7%BB%93%E6%9E%9C"><span class="toc-text">驱动初始化：同一个环境变量为何产生两种结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8E%9F%E7%94%9F%E6%89%A9%E5%B1%95%EF%BC%9A%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%E7%9B%B8%E5%90%8C%EF%BC%8C%E8%83%BD%E6%89%A7%E8%A1%8C%E7%9A%84-GPU-%E4%BB%A3%E7%A0%81%E5%8F%AF%E8%83%BD%E4%B8%8D%E5%90%8C"><span class="toc-text">原生扩展：软件版本相同，能执行的 GPU 代码可能不同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#H20-%E4%B8%8A%E7%9A%84%E5%8D%B3%E6%97%B6%E7%BC%96%E8%AF%91%EF%BC%9A%E5%A4%B4%E6%96%87%E4%BB%B6%E3%80%81%E7%9B%AE%E6%A0%87%E6%96%87%E4%BB%B6%E4%B8%8E%E5%8A%A8%E6%80%81%E5%BA%93"><span class="toc-text">H20 上的即时编译：头文件、目标文件与动态库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2%E5%8D%A1%E6%95%85%E9%9A%9C%E7%9A%84%E5%BD%92%E5%9B%A0%E8%BE%B9%E7%95%8C"><span class="toc-text">换卡故障的归因边界</span></a></li></ol></nav></details><p class="reading-hint">边读边记，下次再来。</p></aside>
+  <aside class="reading-aside"><a class="back-collection" href="/llm/">返回大模型与实验</a><details class="toc-panel" open><summary>文章目录</summary><nav class="article-toc" aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#article-takeaways"><span class="toc-text">先看要点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A9%B1%E5%8A%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BC%9A%E5%90%8C%E4%B8%80%E4%B8%AA%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%BA%E4%BD%95%E4%BA%A7%E7%94%9F%E4%B8%A4%E7%A7%8D%E7%BB%93%E6%9E%9C"><span class="toc-text">驱动初始化：同一个环境变量为何产生两种结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8E%9F%E7%94%9F%E6%89%A9%E5%B1%95%EF%BC%9A%E8%BD%AF%E4%BB%B6%E7%89%88%E6%9C%AC%E7%9B%B8%E5%90%8C%EF%BC%8C%E8%83%BD%E6%89%A7%E8%A1%8C%E7%9A%84-GPU-%E4%BB%A3%E7%A0%81%E5%8F%AF%E8%83%BD%E4%B8%8D%E5%90%8C"><span class="toc-text">原生扩展：软件版本相同，能执行的 GPU 代码可能不同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#H20-%E4%B8%8A%E7%9A%84%E5%8D%B3%E6%97%B6%E7%BC%96%E8%AF%91%EF%BC%9A%E5%A4%B4%E6%96%87%E4%BB%B6%E3%80%81%E7%9B%AE%E6%A0%87%E6%96%87%E4%BB%B6%E4%B8%8E%E5%8A%A8%E6%80%81%E5%BA%93"><span class="toc-text">H20 上的即时编译：头文件、目标文件与动态库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2%E5%8D%A1%E6%95%85%E9%9A%9C%E7%9A%84%E5%BD%92%E5%9B%A0%E8%BE%B9%E7%95%8C"><span class="toc-text">换卡故障的归因边界</span></a></li></ol></nav></details><p class="reading-hint">边读边记，下次再来。</p></aside>
   <div class="reading-main">
     <header class="article-header"><div class="breadcrumb"><a href="/">笔记</a><span>/</span><a href="/llm/">LLM</a></div><h1>A800 与 H20 上的模型部署：CUDA 兼容性与故障归因</h1><p class="article-description">基于两套 GPU 环境的实测，分析驱动库选择、设备编号、显存预算、原生扩展与算子编译，并讨论运行中断时如何限定根因。</p><div class="article-meta"><span>发表于 <time datetime="2026-11-17">2026-11-17</time></span><span>6 分钟阅读</span><span>WTY</span></div></header>
     
-    <article id="article-container" class="prose"><p>在 A800 上，进程已经找到了 CUDA 驱动库，却在第一次调用时收到错误码 803。在 H20 上，小矩阵乘法已经通过，构建模型算子时，链接器却报告找不到 CUDA 驱动库。两条日志都指向 <code>libcuda</code>。如果只按库名检索解决方案，很容易在一个原本能正常计算的环境里动错驱动。</p>
+    <article id="article-container" class="prose"><section class="article-summary" aria-labelledby="article-takeaways">
+  <span class="summary-kicker">TL;DR</span>
+  <h2 id="article-takeaways">先看要点</h2>
+  <ol>
+    <li><p><strong>先定位失败阶段。</strong> 驱动初始化、设备内核加载、源码编译和动态链接分别检查，日志里都出现 <code>libcuda</code>，需要处理的位置也可能不同。</p>
+</li>
+  
+    <li><p><strong>确认实际加载的驱动库。</strong> A800 两个容器取消 <code>LD_LIBRARY_PATH</code> 后结果不同，初始化能否通过，取决于进程最终选中的库。</p>
+</li>
+  
+    <li><p><strong>迁移原生扩展时检查架构。</strong> A800 的 <code>sm_80</code> 与 H20 的 <code>sm_90</code> 需要可执行的代码，还要核对扩展与目标 PyTorch 的链接和实际模型调用。</p>
+</li>
+  
+    <li><p><strong>运行与编译各有依赖。</strong> H20 上矩阵乘法已通过，即时编译仍先后缺过 CUDA 头文件和 <code>libcuda.so</code> 链接入口。</p>
+</li>
+  
+    <li><p><strong>归因要有对照。</strong> 任务预算、设备编号格式和 Xid 事件各有触发条件。现有记录能定位故障阶段，有些底层责任仍待区分。</p>
+</li>
+  </ol>
+</section>
+<p>在 A800 上，进程已经找到了 CUDA 驱动库，却在第一次调用时收到错误码 803。在 H20 上，小矩阵乘法已经通过，构建模型算子时，链接器却报告找不到 CUDA 驱动库。两条日志都指向 <code>libcuda</code>。如果只按库名检索解决方案，很容易在一个原本能正常计算的环境里动错驱动。</p>
 <p>我在维护 A800 训练环境、将 vLLM 裁判服务迁移到 H20 时，遇到的不止这两种错误。本文讨论一个具体问题：<strong>换卡后出现的故障，哪些由 GPU 指令架构决定，哪些取决于容器、框架或任务配置？</strong> 两组记录涉及不同驱动、镜像和软件版本。能够归因到架构的结论，来自对编译目标的直接检查；其余结论，则取决于有没有做过足以区分两种解释的对照。</p>
 <span id="more"></span>
 <h2 id="驱动初始化：同一个环境变量为何产生两种结果">驱动初始化：同一个环境变量为何产生两种结果</h2>
